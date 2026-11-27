@@ -373,7 +373,8 @@ and kept a broader band to allow for more uncertainty in initial values.
 \subsubsection{Normalising residuals}\label{normalisation}
 
 Residual normalisation is a standard procedure in robust statistics where we expect a certain amount of noise in the data.
-To prevent large impedance measurements from dominating the result we decided to normalise the residuals during the optimization algorithm.
+To prevent large impedance measurements from dominating the result, as motivated by modulus-weighted EIS objectives in
+\cite{VanHaeverbeke2021CircuitIdentification}, we decided to normalise the residuals during the optimization algorithm.
 We tested three ways of normalising the residuals which we present below. 
 
 Let \(Z_i\) be the measured impedance at frequency \(f_i\), and let
@@ -404,6 +405,8 @@ s_{i,c}^{\mathrm{relative}}
         |[Z_i]_c|,
         0.1\,\operatorname{median}_{j}|[Z_j]_c|
        \right),\\
+% Terminology note: EIS literature often calls this ``modulus weighting'';
+% consider renaming ``magnitude scaling'' in a later terminology pass.
 s_{i,\mathrm{Re}}^{\mathrm{magnitude}}
 =s_{i,\mathrm{Im}}^{\mathrm{magnitude}}
     &= \max\!\left(

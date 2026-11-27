@@ -41,6 +41,8 @@ collection, grammar, maximum element count, residual scale, scatter floor,
 both ranking metrics. The optional `combinatorial_element_weight` and
 `combinatorial_arrangement_weight` fields override the score penalties and are
 saved in every result summary; older settings files use the current code defaults.
+Each new summary also includes LP-BIC, element-weight-9, and element-weight-18
+top-ten rankings computed from the same fitted circuits.
 `spectrum_column_index` is optional: `null` uses the
 middle column of each block in `spectrum_direct` mode; a nonnegative integer
 chooses that column in every block. To use direct data, change a spectrum row's

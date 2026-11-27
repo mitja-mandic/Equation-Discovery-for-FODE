@@ -411,6 +411,32 @@ def export_fit_summary(
         "circuits_shown_in_plot": min(5, len(results)),
         "circuit_metrics": circuit_metrics,
         "top_circuits": top_circuits,
+        "model_selection_rankings": {
+            metric: [
+                {
+                    "rank": rank,
+                    "circuit": row["circuit"],
+                    "value": row[metric],
+                    "element_count": row["element_count"],
+                    "arrangement_count": row["arrangement_count"],
+                }
+                for rank, row in enumerate(
+                    sorted(
+                        (
+                            row for row in circuit_metrics
+                            if row.get(metric) is not None
+                        ),
+                        key=lambda row: row[metric],
+                    )[:10],
+                    start=1,
+                )
+            ]
+            for metric in (
+                "lp_bic",
+                "combinatorial_score_e9_a0p5",
+                "combinatorial_score_e18_a0p5",
+            )
+        },
     }
 
     output_path = Path(output_path)
@@ -469,6 +495,12 @@ def _fit_metric_record(
         "bic": _json_number(result["bic"]),
         "combinatorial_score": _optional_json_number(
             result.get("combinatorial_score")
+        ),
+        "combinatorial_score_e9_a0p5": _optional_json_number(
+            result.get("combinatorial_score_e9_a0p5")
+        ),
+        "combinatorial_score_e18_a0p5": _optional_json_number(
+            result.get("combinatorial_score_e18_a0p5")
         ),
         "lp_bic": _optional_json_number(result.get("lp_bic")),
         "scaled_lp_bic": _optional_json_number(result.get("scaled_lp_bic")),

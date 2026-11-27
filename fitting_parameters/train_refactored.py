@@ -282,6 +282,8 @@ def _summarize_fit(
     ]
     scaled_lp = compute_weighted_lp(measured_impedance, predicted, real_divisor, imag_divisor, p=0.5)
     scaled_mse = compute_weighted_lp(measured_impedance, predicted, real_divisor, imag_divisor, p=2)
+    combinatorial_fit_term = n * np.log(scaled_lp)
+    combinatorial_arrangement_term = 0.5 * np.log(arrangement_count)
     summary = {
         "circuit": circuit,
         "parameters": parameters,
@@ -293,9 +295,15 @@ def _summarize_fit(
         "relative_mse": compute_relative_mse(measured_impedance, predicted),
         "arrangement_count": arrangement_count,
         "combinatorial_score": float(
-            n * np.log(scaled_lp)
+            combinatorial_fit_term
             + combinatorial_element_weight * element_count
             + combinatorial_arrangement_weight * np.log(arrangement_count)
+        ),
+        "combinatorial_score_e9_a0p5": float(
+            combinatorial_fit_term + 9 * element_count + combinatorial_arrangement_term
+        ),
+        "combinatorial_score_e18_a0p5": float(
+            combinatorial_fit_term + 18 * element_count + combinatorial_arrangement_term
         ),
         "aic": compute_aic(n, mse, num_parameters),
         "bic": compute_bic(n, mse, num_parameters),

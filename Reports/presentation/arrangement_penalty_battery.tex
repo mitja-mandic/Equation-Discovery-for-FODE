@@ -1,0 +1,29 @@
+\begin{frame}
+  \frametitle{Battery: arrangement penalty sensitivity}
+  \begin{table}
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{rllcrrrc}
+      \hline
+      Max. $E$ & Method & $\lambda_A$ & Model & Sel. $E$ & $Arr$ & MSE ($10^{-7}\,\Omega^2$) & Time \\
+      \hline
+      5 & LP--BIC & -- & B1 & 5 & 5 & 3.3910 & \multirow{2}{*}{2--3 min} \\
+      5 & Combi & $0.5,5,13$ & B2 & 4 & 1 & 3.4070 & \\
+      \hline
+      6 & LP--BIC & -- & B3 & 6 & 4 & 3.1958 & \multirow{3}{*}{20--30 min} \\
+      6 & Combi & $0.5$ & B3 & 6 & 4 & 3.1958 & \\
+      6 & Combi & $5,13$ & B4 & 6 & 2 & 3.3121 & \\
+      \hline
+      7 & LP--BIC & -- & B5 & 7 & 44 & 0.4016 & \multirow{3}{*}{$\sim$3.5 h} \\
+      7 & Combi & $0.5,5$ & B6 & 7 & 6 & 0.8529 & \\
+      7 & Combi & $13$ & B7 & 7 & 3 & 0.5172 & \\
+      \hline
+    \end{tabular}
+  \end{table}
+  \vspace{0.3em}
+  {\footnotesize Combi uses $\lambda_E=9$; $\lambda_E=18$ gives the same winners.
+  $A$ counts distinct arrangements. LP--BIC is ranked from the saved fits.
+  Runtime is an approximate wall time for one spectrum.}
+\end{frame}

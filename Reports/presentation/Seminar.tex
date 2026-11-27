@@ -3,9 +3,25 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
+\usepackage{csquotes}
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[europeanresistors]{circuitikz}
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  giveninits=true,
+  doi=true,
+  url=false
+]{biblatex}
+\addbibresource{../report/references.bib}
+\DeclareBibliographyCategory{seminarrefsone}
+\DeclareBibliographyCategory{seminarrefstwo}
+\addtocategory{seminarrefsone}{OHayre2016FuelCellFundamentals,Santoni2024EquivalentCircuit,ONeill2001GrammaticalEvolution,Kunaver2021GrammaticalEvolution}
+\addtocategory{seminarrefstwo}{VanHaeverbeke2021CircuitIdentification,Zhang2023AutoEIS,2020SciPy-NMeth}
 
 \newcommand{\seriesconn}{\mathbin{\oplus}}
 \newcommand{\Lel}[1]{\mathrm{L}\!\left(#1\right)}
@@ -27,8 +43,8 @@
 \setbeamertemplate{footline}[frame number]
 \setbeamertemplate{itemize items}[circle]
 
-\title{Discovering circuits from impedance data}
-\subtitle{SOFCs, equivalent circuits, and formal grammars}
+\title{Equivalent Circuit Discovery from Impedance Data Using Formal Grammars}
+\subtitle{SOFCs, batteries, equivalent circuits, and formal grammars}
 \author{Mitja Mandić}
 \institute{IJS E8}
 \date{}
@@ -53,77 +69,175 @@
 \section{What is a (solid oxide) fuel cell?}
 
 
-\begin{frame}{What is a solid oxide fuel cell?}
-  \begin{itemize}
-    \setlength{\itemsep}{0.95em}
-    \item Fuel cell is an ``electricity factory''
-    \item A SOFC converts fuel and oxygen into electricity and heat.
-    \item Its hot ceramic electrolyte carries oxygen ions from the cathode to the anode.
-    \item At the anode, the ions react with fuel. Released electrons flow through an external circuit. 
-  \end{itemize}
+%\begin{frame}{What is a solid oxide fuel cell?}
+%  \begin{itemize}
+%    \setlength{\itemsep}{0.95em}
+%    \item Fuel cell is an ``electricity factory''
+%    \item A SOFC converts fuel and oxygen into electricity and heat.
+%    \item Its hot ceramic electrolyte carries oxygen ions from the cathode to the anode.
+%    \item At the anode, the ions react with fuel. Released electrons flow through an external circuit. 
+%  \end{itemize}
+%\end{frame}
+
+
+%\begin{frame}{What is a solid oxide fuel cell?}
+%    \begin{figure}[ht]
+%        \begin{minipage}[b]{0.45\linewidth}
+%            \centering
+%            \includegraphics[height=0.6\textheight]{Images/sofc_schema.png}
+%            \caption{Schematic representation of solid oxide fuel cell.\footnote{Taken from Wikipedia}}
+%            \label{fig:a}
+%        \end{minipage}
+%        \hspace{0.5cm}
+%        \begin{minipage}[b]{0.45\linewidth}
+%            \centering
+%            \includegraphics[height=0.6\textheight]{Images/sofc_schema.png}
+%            \caption{Label for b}
+%            \label{fig:b}
+%        \end{minipage}
+%    \end{figure}
+%\end{frame}
+
+\begin{frame}{SOFC and PEM fuel cell schematics}
+  \begin{figure}
+    \centering
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      %\textbf{SOFC}\par
+      %\vspace{0.3em}
+      %\includegraphics[height=0.62\textheight]{Images/sofc_schema.png}
+      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      \textbf{PEM (standard) fuel cell}\par
+      \vspace{0.3em}
+      \includegraphics[height=0.62\textheight]{Images/pem_schema.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+      \centering
+      \textbf{SOFC}\par
+      \vspace{0.3em}
+      \includegraphics[height=0.62\textheight]{Images/sofc_schema.png}    \end{minipage}
+  \end{figure}
+
+  \vfill
+  {\footnotesize Screenshots from the SOFC and PEM fuel cell Wikipedia pages.}
 \end{frame}
 
-\begin{frame}{What is a solid oxide fuel cell?}
-  %include sofc graphic
-\end{frame}
 
-\begin{frame}{How is a SOFC different from a battery?}
-  \renewcommand{\arraystretch}{1.55}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{frame}{SOFCs, PEM fuel cells, and batteries}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Aspect} & \textbf{SOFC} & \textbf{Battery} \\
+    \textbf{Aspect} & \textbf{SOFC} & \textbf{PEM fuel cell} & \textbf{Battery} \\
     \midrule
-    Fuel supply
-      & External fuel and air
+    Fuel type
+      & Hydrogen, methane, syngas, biogas
+      & Pure hydrogen
       & Reactants stored inside \\
-    Runtime
-      & Runs while fuel flows
-      & Runs until stored energy is used \\
-    Continue use
-      & Add more fuel
-      & Recharge or replace \\
-    Operation
-      & High temperature, slower startup
-      & Usually near room temperature, quick startup \\
+      Operation
+      & $600$--$1000\,^{\circ}\mathrm{C}$
+      & $50$--$90\,^{\circ}\mathrm{C}$
+      & Near room temperature \\
+      %Typical use
+      %& Stationary power and cogeneration
+      %& Vehicles and backup power
+      %& Electronics, grid storage \\
+      Major pros
+      &High efficiency, fuel flexibility,
+      no precious metal catalysts, low local emissions 
+      &Quick startup, low temperature, high energy density 
+      &Instantaneous response, no direct emissions, low maintenance \\
+      Major cons
+      & Slow startup, material degradation, niche market 
+      & Rare materials needed, refueling is expensive 
+      & Charging can take long, limited capacity that decreases over time\\
+%    Continue use
+%      & Supply more fuel
+%      & Supply more hydrogen
+%      & Recharge or replace \\
     \bottomrule
   \end{tabularx}
+
 \end{frame}
+
+
+
+
 \section{Intro to electrochemical impedance spectroscopy}
-\begin{frame}{Impedance and EIS data}
+\begin{frame}{From EIS data to impedance}
   \begin{itemize}
-    \setlength{\itemsep}{0.95em}
+    \setlength{\itemsep}{0.95em}    
     \item \textbf{E}lectrochemical \textbf{I}mpedance \textbf{S}pectroscopy
     applies a small oscillating voltage and measures the current response across frequencies.
-    \item The resulting impedance spectrum describes how the cell responds at different frequencies.
-    \item High frequencies (10 kHz) show resistive behaviour, lower (1 mHz) capture charge transfer and ion diffusion.
-    \item Non-invasive technique, the idea is to capture the data from a cell as is (without changing the system).
+    %\item We repeat the measurement over different frequencies
+    \item From the voltage and current measurements we calculate \textbf{impedance}: how strongly the
+    cell opposes and delays the signal
+    \item Wide frequency range is important to capture different processes going on inside the cell:
+    high frequency results show resistive behaviour, while lower capture charge transfer and ion diffusion.
+    \item The resulting data is the impedance spectrum, which we try to explain with our analysis
+    %\item Non-invasive technique, the idea is to capture the data from a cell as it is (without affecting the system).
     %\item An equivalent circuit combines simple elements to reproduce the spectrum.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Physical vs. equivalent circuit modeling (ECM)}
-  \onslide<1->{
-  Option 1: Model the cell as a physical system
+\section{Connection to formal grammars}
+
+\begin{frame}
+  \frametitle{Equivalent Circuit Modeling (ECM)}
   \begin{itemize}
-    \item Try to capture the processes inside the cell 
-    in a system of equations
-    \item Requires detailed knowledge of the chemical process
-    \item Very complex, lots of variables
-  \end{itemize}}
-  \vspace{0.5cm}
-  \onslide<2>{
-    Option 2: Take the data and fit a ``simple'' explanation
-    \begin{itemize}
-      \item \textit{Data science-y} approach
-      \item Fit a model we understand and draw conclusions from it
-      \item Chosen technique: equivalent circuit modeling
-    \end{itemize}
-  }
+    \setlength{\itemsep}{0.95em}
+    \item The processes inside cells can be very complex and difficult to model directly
+    \item We are searching for a combination of simple electrical elements that captures the data
+    -- an \textit{equivalent} circuit
+    \item The result can help us diagnose the state of the cell, do research on the processes, 
+    predict failures, ...
+    \pause
+    \item But first, we need to determine which elements will be used in the circuit 
+    and the connections between them
+  \end{itemize}
 \end{frame}
+
+%\begin{frame}{Physical vs. equivalent circuit modeling (ECM)}
+%  \onslide<1->{
+%  Option 1: Model the cell as a physical system
+%  \begin{itemize}
+%    \item Try to capture the processes inside the cell 
+%    in a system of equations
+%    \item Requires detailed knowledge of the chemical process
+%    \item Very complex, lots of variables
+%  \end{itemize}}
+%  \vspace{0.5cm}
+%  \onslide<2>{
+%    Option 2: Take the data and fit a ``simple'' explanation
+%    \begin{itemize}
+%      \item \textit{Data science-y} approach
+%      \item Fit a model we understand and draw conclusions from it
+%      \item Chosen technique: equivalent circuit modeling
+%    \end{itemize}
+%  }
+%\end{frame}
+
+%\begin{frame}
+%  {Connection to formal grammars}
+%\begin{itemize}
+%  \setlength{\itemsep}{0.65em}
+%  \item Our idea was to create a formal grammar that would create all possible
+%  circuits
+%  \item Elements are our vocabulary and the grammar defines how they can be connected
+%
+%  \item In the frequency domain impedance equations follow immediately; for
+%  elements in series we sum their impedances, and in parallel we sum their
+%  admittances (reciprocal impedance values) 
+%\end{itemize}
+%
+%\end{frame}
 
 
 \begin{frame}{ECM building blocks}
-  \renewcommand{\arraystretch}{1.75}
+  \normalsize
+  \renewcommand{\arraystretch}{1.25}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\centering}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     \textbf{Element} & \textbf{Impedance formula} & \textbf{Meaning in simple terms} \\
@@ -135,24 +249,15 @@
     \textbf{L}\enspace Inductor
       & $Z_L = j\omega L$ & Inductive behavior at high frequency. \\
     \textbf{W}\enspace Warburg element
-      & $Z_W = \frac{\sigma}{\sqrt{jw}}$ & Models diffusion and limits from slow mass or ion transport. \\
+      & $Z_W = \frac{\sigma}{\sqrt{j\omega}}$ & Models diffusion and limits from slow mass or ion transport. \\
     \bottomrule
   \end{tabularx}
-\end{frame}
-\section{Connection to formal grammars}
-\begin{frame}
-  {Connection to formal grammars}
-\begin{itemize}
-  \item Our idea was to create a formal grammar that would create all possible
-  circuits
-  \item We specify the rules how elements may connect and define how complex 
-  circuits do we consider
-  \item In the frequency domain impedance equations follow immediately; for
-  elements in series we sum their impedances, and in parallel we sum their
-  admittances (reciprocal impedance values) 
-\end{itemize}
 
+  \vspace{0.25em}
+  {\footnotesize $j=\sqrt{-1}$ is the imaginary unit, and
+  $\omega=2\pi f$ is the angular frequency in rad/s, with $f$ in Hz.}
 \end{frame}
+
 
 
 \begin{frame}{Circuit grammar}
@@ -171,9 +276,10 @@
   \vspace{0.7em}
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item \texttt{+} connects networks in series and \texttt{||} connects them in parallel.
+    %\item \texttt{+} connects networks in series and \texttt{||} connects them in parallel.
     \item This grammar permits all combinations of elements, 
     with a resistor \texttt{Rs} connected in series
+    \item $Z_{series} = Z_1 + Z_2$ and $Z_{parallel} = \left(\frac{1}{Z_1}+\frac{1}{Z_2}\right)^{-1}$
   \end{itemize}
 \end{frame}
 
@@ -195,21 +301,28 @@
     10 & \hspace*{1em}for each $w \in B[n]$, add $\mathrm{Normalize}(\mathrm{series}(\mathrm{Rs},w))$ to $C$ \\
     11 & RETURN $C$ \\
   \end{tabularx}
+  \begin{itemize}
+    \item Normalize merges parallel/in-series resistors and inductors
+    \item It also removes duplicated branches (R || (CPE + W)) == ((CPE + W) || R)
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Parameter fitting}
   \begin{itemize}
-    \setlength{\itemsep}{0.65em}
-    \item We fit a predicted impedance $\widehat{Z}(f;\boldsymbol{\theta})$ for each circuit 
-    \item Residuals use separate component-relative scales so that no frequency range
-      dominates only because its impedance values are larger.
-    \item Each circuit uses six initial parameter sets: one fixed start that is the same for all circuits
-    and five stratified random starts. We keep the fit with the lowest optimizer cost.
-    \item Bounded SciPy \texttt{least\_squares} fits the parameters with the TRF method.
-      CPE exponent $\alpha$ remains linear while the other parameters use log space.
-    \item The \texttt{soft\_l1} loss reduces the influence of large residuals.
-      User defined parameter \texttt{f\_scale} sets when this downweighting begins.
-      Best performing value we tested was \texttt{f\_scale}$=10^{-3}$
+    \setlength{\itemsep}{1em}
+    \item Goal: choose parameters $\boldsymbol{\theta}$ so the predicted impedance
+      $\widehat Z(f;\boldsymbol{\theta})$ matches the measurements.
+    \item Use bounded nonlinear least squares implemented in SciPy, with positive parameters optimized
+      in log space.
+    \item Normalize the real and imaginary residuals at every optimizer evaluation so that neither component nor large-magnitude frequencies dominate the fit.
+    \[
+\widetilde r_{i,c}(\boldsymbol{\theta})
+=\frac{r_{i,c}(\boldsymbol{\theta})}{s_{i,c}},
+\qquad c\in\{\mathrm{Re},\mathrm{Im}\}.
+\]
+    \item Try six initial parameter sets and keep the fit with the lowest cost.
+    \item Use the robust \texttt{soft\_l1} loss. The value
+      \texttt{f\_scale}$=10^{-3}$ determines when large residuals begin to receive less weight.
   \end{itemize}
 \end{frame}
 
@@ -222,16 +335,92 @@
       of the best value.
     \item Restart each retained circuit from its fitted parameters, using tighter
       tolerances and a much larger evaluation budget.
-    \item Rank the refined circuits with $L_{0.5}$-BIC, which rewards a good fit while
-      penalizing additional parameters.
+    \item Apply model selection and present the best solution
   \end{enumerate}
 \end{frame}
 
+\begin{frame}
+  \frametitle{Model selection}
+
+  \begin{itemize}
+    \item Two ways of model selection more robust to noisy data, both using the following
+    adapted fit measure:    
+    \[
+    E_{0.5}=\frac{1}{N}\sum_{i=1}^{N}
+    \left(|r_{i,\mathrm{Re}}|^{0.5}+|r_{i,\mathrm{Im}}|^{0.5}\right).
+  \]
+    \item BIC-inspired score (Lp-BIC later): $L_{0.5}\text{-}\mathrm{BIC}=2N\log(E_{0.5})+k\log(2N)$
+    \pause
+    \item Combinatorial score: we count how many possible circuits can be created with a 
+    given topology $\mathcal{C}$
+    $$S_{\mathrm{comb}}(\mathcal C)
+            =\underbrace{2N\log\!\left(\widetilde E_{0.5}(\mathcal C)\right)}_{\text{fit quality term}}
+            +\underbrace{\lambda_E e_{\mathcal C}}_{\text{element count term}}
+            +\underbrace{\lambda_A\log M_{\mathcal C}}_{\text{combinaotrial count term}}$$
+  \end{itemize}
+\end{frame}
+
+%\begin{frame}{Model selection}
+%  \small
+%  Both options use the $p=0.5$ post-fit error
+%  \[
+%    E_{0.5}=\frac{1}{N}\sum_{i=1}^{N}
+%    \left(|r_{i,\mathrm{Re}}|^{0.5}+|r_{i,\mathrm{Im}}|^{0.5}\right).
+%  \]
+%
+%  \vspace{0.2em}
+%  \begin{columns}[T,onlytextwidth]
+%    \begin{column}{0.48\textwidth}
+%      \textbf{Option 1: $L_{0.5}$-BIC}
+%      \[
+%        L_{0.5}\text{-}\mathrm{BIC}
+%          =2N\log(E_{0.5})+k\log(2N)
+%      \]
+%      The penalty depends on the number of fitted parameters $k$.
+%    \end{column}
+%    \begin{column}{0.48\textwidth}
+%      \textbf{Option 2: Combinatorial score}
+%      \[
+%        \begin{aligned}
+%          S_{\mathrm{comb}}(\mathcal C)
+%            &=2N\log\!\left(\widetilde E_{0.5}(\mathcal C)\right)\\
+%            &\quad+\lambda_E e_{\mathcal C}
+%            +\lambda_A\log M_{\mathcal C}
+%        \end{aligned}
+%      \]
+%      %The penalty depends on the number of elements $e_{\mathcal C}$ and
+%      %distinct arrangements $M_{\mathcal C}$.
+%    \end{column}
+%  \end{columns}
+%
+%  \vfill
+%  The combinatorial score uses the scaled error $\widetilde E_{0.5}$, with
+%  $\lambda_E=9$ and $\lambda_A=0.5$. \textbf{Lower scores are preferred.}
+%\end{frame}
+
+
 \begin{frame}{Simulation study}
-Data generated between 100 kHz and 0.1 Hz from following circuits with added noise:
+Data generated from following circuits with added noise:
 \[
 \begin{aligned}
-\textnormal{SOFC circuit}
+\textnormal{Simple circuit}
+ &= R_s
+    \seriesconn
+    \left[
+        R_1
+        \parallel
+        \CPEel{Q_2}{\alpha_2}
+    \right],
+    \\[1.5ex]
+\textnormal{Permutable circuit}
+ &= R_s
+    \seriesconn
+    \left[
+        \CPEel{Q_1}{\alpha_1}\parallel
+        (R_2 \seriesconn W(\sigma_3))
+    \right],
+    \\[1.5ex]
+    \textnormal{SOFC circuit}
     &= R_s
     \seriesconn
     \left[
@@ -259,65 +448,353 @@ Data generated between 100 kHz and 0.1 Hz from following circuits with added noi
     W(\sigma_3).
 \end{aligned}
 \]
-\onslide<2->{
-Battery circuit was correctly identified, however SOFC was not
-\[
-\textnormal{Selected SOFC circuit}
-    = R_s
-    \seriesconn
-    \left[
-    \CPEel{Q_1}{\alpha_1}
-    \parallel
-    \left(
-        R_2
-        \seriesconn
-        \left(
-            R_3
-            \parallel
-            \CPEel{Q_4}{\alpha_4}
-        \right)
-    \right)
-    \right]
-\]
-}
+%\onslide<2->{
+%Battery circuit was correctly identified, however SOFC was not
+%\[
+%\textnormal{Selected SOFC circuit}
+%    = R_s
+%    \seriesconn
+%    \left[
+%    \CPEel{Q_1}{\alpha_1}
+%    \parallel
+%    \left(
+%        R_2
+%        \seriesconn
+%        \left(
+%            R_3
+%            \parallel
+%            \CPEel{Q_4}{\alpha_4}
+%        \right)
+%    \right)
+%    \right]
+%\]
+%}
 \end{frame}
 
-\begin{frame}{Simulation study - Battery data}
-\begin{figure}
+\begin{frame}
+  \frametitle{Model selection performance on simulated circuits}
+  \begin{table}
+    \centering
+    \begin{tabular}{lcc}
+      \hline
+      Simulated circuit & LP-BIC rank & Combinatorial score rank \\ \hline
+      Simplest possible & 4 & 2 \\
+      Simple permutable & 1 & 4 \\ 
+      SOFC circuit & 2 & 1 \\
+      battery circuit & 1 & 3 \\ \hline
+    \end{tabular}
+    \caption{5 element grammar models performance on simulated data. 6 element grammar
+    performance is identical, while we have not yet performed all 7 element tests.}
+  \end{table}
+\end{frame}
+
+\begin{frame}\frametitle{Simulated data result - SOFC circuit}
+
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Results/campaigns/simulated_008_009_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261123/runs/simulated_sofc_spectrum_008/Results/Plots/Nyquists/simulated_spectrum_008_no_G_relaxed_6_best_5_refined.png}
+  
+  \end{figure}
+  %Results/campaigns/simulated_008_009_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261123/runs/simulated_sofc_spectrum_008/Results/Plots/Nyquists/simulated_spectrum_008_no_G_relaxed_6_best_5_refined.png
+\end{frame}
+
+\begin{frame}\frametitle{Simulated data results - battery circuit}
+    \begin{figure}
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Results/campaigns/simulated_008_009_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261123/runs/simulated_battery_spectrum_009/Results/Plots/Nyquists/simulated_spectrum_009_no_G_relaxed_6_best_5_refined.png}
+    
+  \end{figure}
+\end{frame}
+
+
+
+
+%\begin{frame}{Simulation study - Battery data}
+%\begin{figure}
+%  \centering
+%  \includegraphics[width=0.75\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_006/Results/Plots/Nyquists/Fits of simulated battery data.png}
+%  \caption{Simulated SOFC data fit results}    
+%\end{figure}
+%
+%\end{frame}
+%
+%\begin{frame}{Simulation study - SOFC data}
+%\begin{figure}
+%  \centering
+%  \includegraphics[width=0.75\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_007/Results/Plots/Nyquists/Fits of simulated SOFC data.png}
+%  \caption{Simulated SOFC data fit results}    
+%\end{figure}
+ 
+%\end{frame}
+
+
+\input{arrangement_penalty_sofc.tex}
+
+\begin{frame}
+  \frametitle{SOFC: selected circuit schematics}
   \centering
-  \includegraphics[width=0.75\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_006/Results/Plots/Nyquists/Fits of simulated battery data.png}
-  \caption{Simulated SOFC data fit results}    
-\end{figure}
+  {\small Combinatorial score with $\lambda_E=9$ and $\lambda_A=13$}\par
+  \vspace{1.2em}
 
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{5 elements}\par
+      \textbf{S1}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.52,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0) -- (1.7,0);
+        \draw (1.7,0) -- (1.7,0.9)
+          to[R,l=$R_1$] (3.7,0.9) -- (3.7,0);
+        \draw (1.7,0) -- (1.7,-0.9)
+          to[generic,l_=$CPE_2$] (3.7,-0.9) -- (3.7,0) -- (4.0,0);
+        \draw (4.0,0) -- (4.0,0.9)
+          to[R,l=$R_3$] (6.0,0.9) -- (6.0,0);
+        \draw (4.0,0) -- (4.0,-0.9)
+          to[generic,l_=$CPE_4$] (6.0,-0.9)
+          -- (6.0,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{6 elements}\par
+      \textbf{S3}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.50,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0) -- (1.8,0);
+        \draw (1.8,0) -- (1.8,1.0)
+          to[L,l=$L_1$] (3.1,1.0)
+          to[generic,l=$CPE_2$] (4.4,1.0)
+          to[generic,l=$CPE_3$] (5.7,1.0) -- (5.7,0);
+        \draw (1.8,0) -- (1.8,-1.0)
+          to[R,l_=$R_4$] (3.8,-1.0)
+          to[L,l_=$L_5$] (5.7,-1.0)
+          -- (5.7,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{7 elements}\par
+      \textbf{S6}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.48,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.5,0)
+          to[L,l=$L_1$] (3.0,0) -- (3.4,0);
+        \draw (3.4,0) -- (3.4,1.4)
+          to[R,l=$R_2$] (6.6,1.4) -- (6.6,0);
+        \draw (3.4,0)
+          to[generic,l=$CPE_3$] (5.0,0)
+          to[generic,l=$CPE_4$] (6.6,0);
+        \draw (3.4,0) -- (3.4,-1.4)
+          to[R,l_=$R_5$] (5.0,-1.4)
+          to[generic,l_=$CPE_6$] (6.6,-1.4)
+          -- (6.6,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+  \end{columns}
+
+  %\vfill
+  %{\footnotesize $Q$ denotes a constant-phase element.}
 \end{frame}
 
-\begin{frame}{Simulation study - SOFC data}
-\begin{figure}
+
+\begin{frame}
+  \frametitle{SOFC data results}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{../../Results/Comparisons/sofc_5_6_7_element_nyquist_comparison.png}
+  \end{figure}
+\end{frame}
+
+
+\input{arrangement_penalty_battery.tex}
+
+\begin{frame}
+  \frametitle{Battery: selected circuit schematics}
   \centering
-  \includegraphics[width=0.75\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_007/Results/Plots/Nyquists/Fits of simulated SOFC data.png}
-  \caption{Simulated SOFC data fit results}    
-\end{figure}
+  {\small Combinatorial score with $\lambda_E=9$ and $\lambda_A=13$}\par
+  \vspace{1.2em}
 
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{5 elements}\par
+      \textbf{B2}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.55,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0)
+          to[generic,l=$CPE_1$] (2.8,0) -- (3.2,0);
+        \draw (3.2,0) -- (3.2,1.0)
+          to[R,l=$R_2$] (5.4,1.0) -- (5.4,0);
+        \draw (3.2,0) -- (3.2,-1.0)
+          to[generic,l_=$CPE_3$] (5.4,-1.0)
+          -- (5.4,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{6 elements}\par
+      \textbf{B4}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.50,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.5,0) -- (1.9,0);
+        \draw (1.9,0) -- (1.9,1.0)
+          to[generic,l=$CPE_1$] (3.7,1.0)
+          to[generic,l=$CPE_2$] (5.5,1.0) -- (5.5,0);
+        \draw (1.9,0) -- (1.9,-1.0)
+          to[L,l_=$L_3$] (3.1,-1.0)
+          to[generic,l_=$CPE_4$] (4.3,-1.0)
+          to[generic,l_=$CPE_5$] (5.5,-1.0)
+          -- (5.5,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{7 elements}\par
+      \textbf{B7}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.46,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0) -- (1.8,0);
+        \draw (1.8,0) -- (1.8,1.0)
+          to[generic,l=$CPE_1$] (3.0,1.0) -- (3.3,1.0);
+        \draw (3.3,1.0) -- (3.3,1.65)
+          to[generic,l=$CPE_2$] (5.3,1.65) -- (5.3,1.0);
+        \draw (3.3,1.0) -- (3.3,0.35)
+          to[generic,l_=$CPE_3$] (5.3,0.35) -- (5.3,1.0) -- (5.7,1.0) -- (5.7,0);
+        \draw (1.8,0) -- (1.8,-1.0)
+          to[L,l_=$L_4$] (3.1,-1.0)
+          to[generic,l_=$CPE_5$] (4.4,-1.0)
+          to[generic,l_=$CPE_6$] (5.7,-1.0)
+          -- (5.7,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+  \end{columns}
+
+%  \vfill
+%  {\footnotesize $Q$ denotes a constant-phase element.}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Battery data results}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{../../Results/Comparisons/battery_5_6_7_element_nyquist_full.png}
+  \end{figure}
 \end{frame}
 
 \begin{frame}
-  \frametitle{SOFC data}
+  \frametitle{Battery data results - detailed view}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{../../Results/Comparisons/battery_5_6_7_element_nyquist_high_frequency.png}
+  \end{figure}
 \end{frame}
 
-\begin{frame}
-  \frametitle{Battery data}
 
-\end{frame}
 
-\begin{frame}
-  \frametitle{TODO}
+
+%\begin{frame}
+%  \frametitle{Battery data}
+%
+%\begin{table}[htbp]
+%\centering
+%\small
+%\begin{tabular}{llrrrrrrrl}
+%\hline
+%Second-round method & Model & BIC & MSE & RMSE & rMSE & rRMSE & Parameters & Elements & Time (mm:ss) \\
+%\hline
+%LP-BIC$^{*}$          & A & -3774.81 & $3.3910\times10^{-7}$ & $5.8232\times10^{-4}$
+%                       & $2.0664\times10^{-4}$ & 0.014375 & 7 & 5 & 02:45$^{*}$ \\
+%Combi score 9         & B & -3779.15 & $3.4070\times10^{-7}$ & $5.8370\times10^{-4}$
+%                       & $2.1314\times10^{-4}$ & 0.014599 & 6 & 4 & 02:45 \\
+%Combi score 18        & B & -3779.15 & $3.4070\times10^{-7}$ & $5.8370\times10^{-4}$
+%                       & $2.1314\times10^{-4}$ & 0.014599 & 6 & 4 & 02:04 \\
+%\hline
+%\end{tabular}
+%\caption{Real battery results with a maximum of five elements.
+%Model A: $R_s+Q_1+[Q_2\parallel(R_3+L_4)]$.
+%Model B: $R_s+Q_1+(R_2\parallel Q_3)$.
+%$Q$ denotes a constant-phase element; rMSE and rRMSE are relative errors.
+%$^{*}$LP-BIC was ranked from the score-9 fit pool, whose wall time is shown.}
+%\end{table}
+%\end{frame}
+
+%\begin{frame}
+%  \frametitle{Conclusions}
+%  \begin{itemize}
+%    \item Model selection on simulated noisy data performs well. Model selects
+%    simpler circuits than are available
+%    \item On real data it appears fit can always be improved by adding elements,
+%    however grammars with additional circuits greatly increase computation times
+%    \begin{itemize}
+%      \item There are minor gains in performance in SOFC case, 7 element fits in battery case stand out
+%      possibly due to overfitting
+%      \item Large computation times could be addressed by implementing some pre-defined structures (reducing candidate pool)
+%    \end{itemize}
+%    \item There are several parameters that influence model performance, the
+%    current procedure requires a lot of data specific tuning and in some cases
+%    relies on heuristics
+%    \begin{itemize}
+%      \item Potential to explore data driven parameter tuning?
+%    \end{itemize}
+%  \end{itemize}
+%\end{frame}
+
+\begin{frame}\frametitle{Recap and conclusions}
   \begin{itemize}
-    \item Parallelization and fitting larger circuits
-    \item Research \& implement alternative numerical algorithms
-    \item Auto-tuning of the numerical algorithm parameters
-    \item Experimental results over several battery cycles
-    \item Compare it to some LLM type shit
+    \item We developed a method that takes impedance data as an input and
+    returns circuits of simple electrical elements that best fit
+    \item Our method generates valid responses without requiring a
+    library of circuits
+    \item On simulated data we rank true structures despite near
+    our optimal selection the noise
+    \item Real data fits improve with adding more elements, although at
+    the cost of increased computation time and risk of overfitting
   \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Next steps}
+
+  \begin{itemize}
+    \item Experimental results over several cycles
+    \begin{itemize}
+      \item 603 measurements of a SOFC over 6 hour periods (151 days of measurements)
+      \item How will the circuits adapt, at which point will we start
+      seeing change in the structure?
+      \item For 6+ element circuits code requires some optimization/parallelization
+    \end{itemize}
+    \item Comparison to alternative methods (AutoEIS)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \footnotesize
+  \nocite{OHayre2016FuelCellFundamentals}
+  \nocite{Santoni2024EquivalentCircuit}
+  \nocite{ONeill2001GrammaticalEvolution}
+  \nocite{Kunaver2021GrammaticalEvolution}
+  \printbibliography[heading=none,category=seminarrefsone]
+\end{frame}
+
+\begin{frame}{References}
+  \footnotesize
+  \nocite{VanHaeverbeke2021CircuitIdentification}
+  \nocite{Zhang2023AutoEIS}
+  \nocite{2020SciPy-NMeth}
+  \printbibliography[heading=none,category=seminarrefstwo]
 \end{frame}
 
 \begin{frame}
@@ -388,6 +865,46 @@ Battery circuit was correctly identified, however SOFC was not
   \]
 \end{frame}
 
+\begin{frame}{Backup: Model selection}
+  \small
+  Both options use the $p=0.5$ post-fit error
+  \[
+    E_{0.5}=\frac{1}{N}\sum_{i=1}^{N}
+    \left(|r_{i,\mathrm{Re}}|^{0.5}+|r_{i,\mathrm{Im}}|^{0.5}\right).
+  \]
+
+  \vspace{0.2em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Option 1: $L_{0.5}$-BIC}
+      \[
+        L_{0.5}\text{-}\mathrm{BIC}
+          =2N\log(E_{0.5})+k\log(2N)
+      \]
+      The penalty depends on the number of fitted parameters $k$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Option 2: Combinatorial score}
+      \[
+        \begin{aligned}
+          S_{\mathrm{comb}}(\mathcal C)
+            &=2N\log\!\left(\widetilde E_{0.5}(\mathcal C)\right)\\
+            &\quad+\lambda_E e_{\mathcal C}
+            +\lambda_A\log M_{\mathcal C}
+        \end{aligned}
+      \]
+      %The penalty depends on the number of elements $e_{\mathcal C}$ and
+      %distinct arrangements $M_{\mathcal C}$.
+    \end{column}
+  \end{columns}
+
+  \vfill
+  The combinatorial score uses the scaled error $\widetilde E_{0.5}$, with
+  $\lambda_E=9$ and $\lambda_A=0.5$. \textbf{Lower scores are preferred.}
+\end{frame}
+
+
+
 \begin{frame}{Backup: robust least squares}
   \small
   With $m=2N$ scalar residuals and $C=\texttt{f\_scale}$, SciPy's
@@ -442,4 +959,7 @@ Battery circuit was correctly identified, however SOFC was not
   \]
 \end{frame}
 
+\input{arrangement_penalty_sofc_circuits.tex}
+
+\input{arrangement_penalty_battery_circuits.tex}
 \end{document}

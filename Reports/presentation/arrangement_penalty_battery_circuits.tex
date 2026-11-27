@@ -1,0 +1,92 @@
+\begin{frame}
+  \frametitle{Battery: winning circuit structures}
+  \small
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{cl}
+    \hline
+    Model & Circuit \\
+    \hline
+    B1 & $R_s+\mathrm{CPE}_1+[\mathrm{CPE}_2\parallel(R_3+L_4)]$ \\
+    \textbf{B2} & $R_s+\mathrm{CPE}_1+(R_2\parallel \mathrm{CPE}_3)$ \\
+    B3 & $R_s+[(L_1+\mathrm{CPE}_2+\mathrm{CPE}_3)\parallel(R_4+\mathrm{CPE}_5)]$ \\
+    \textbf{B4} & $R_s+[(\mathrm{CPE}_1+\mathrm{CPE}_2)\parallel(L_3+\mathrm{CPE}_4+\mathrm{CPE}_5)]$ \\
+    B5 & $R_s+[(\mathrm{CPE}_1+(L_2\parallel(R_3+W_4)))\parallel(L_5+\mathrm{CPE}_6)]$ \\
+    B6 & $R_s+\mathrm{CPE}_1+[R_2\parallel L_3\parallel(L_4+\mathrm{CPE}_5+\mathrm{CPE}_6)]$ \\
+    \textbf{B7} & $R_s+[(\mathrm{CPE}_1+(\mathrm{CPE}_2\parallel \mathrm{CPE}_3))\parallel(L_4+\mathrm{CPE}_5+\mathrm{CPE}_6)]$ \\
+    \hline
+  \end{tabular}
+  \vspace{0.6em}
+
+  {\footnotesize CPE is a constant-phase element; $W$ is a Warburg element.
+  Bold models are selected by the combinatorial score at $\lambda_A=13$.}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Battery: selected circuit schematics}
+  \centering
+  {\small Combinatorial score with $\lambda_E=9$ and $\lambda_A=13$}\par
+  \vspace{1.2em}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{5 elements}\par
+      \textbf{B2}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.55,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0)
+          to[generic,l=$CPE_1$] (2.8,0) -- (3.2,0);
+        \draw (3.2,0) -- (3.2,1.0)
+          to[R,l=$R_2$] (5.4,1.0) -- (5.4,0);
+        \draw (3.2,0) -- (3.2,-1.0)
+          to[generic,l_=$CPE_3$] (5.4,-1.0)
+          -- (5.4,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{6 elements}\par
+      \textbf{B4}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.50,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.5,0) -- (1.9,0);
+        \draw (1.9,0) -- (1.9,1.0)
+          to[generic,l=$CPE_1$] (3.7,1.0)
+          to[generic,l=$CPE_2$] (5.5,1.0) -- (5.5,0);
+        \draw (1.9,0) -- (1.9,-1.0)
+          to[L,l_=$L_3$] (3.1,-1.0)
+          to[generic,l_=$CPE_4$] (4.3,-1.0)
+          to[generic,l_=$CPE_5$] (5.5,-1.0)
+          -- (5.5,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{7 elements}\par
+      \textbf{B7}\par
+      \vspace{1.0em}
+      \begin{circuitikz}[scale=0.46,transform shape]
+        \draw (0,0) node[ocirc]{}
+          to[R,l=$R_s$] (1.4,0) -- (1.8,0);
+        \draw (1.8,0) -- (1.8,1.0)
+          to[generic,l=$CPE_1$] (3.0,1.0) -- (3.3,1.0);
+        \draw (3.3,1.0) -- (3.3,1.65)
+          to[generic,l=$CPE_2$] (5.3,1.65) -- (5.3,1.0);
+        \draw (3.3,1.0) -- (3.3,0.35)
+          to[generic,l_=$CPE_3$] (5.3,0.35) -- (5.3,1.0) -- (5.7,1.0) -- (5.7,0);
+        \draw (1.8,0) -- (1.8,-1.0)
+          to[L,l_=$L_4$] (3.1,-1.0)
+          to[generic,l_=$CPE_5$] (4.4,-1.0)
+          to[generic,l_=$CPE_6$] (5.7,-1.0)
+          -- (5.7,0) node[ocirc]{};
+      \end{circuitikz}
+    \end{column}
+  \end{columns}
+
+%  \vfill
+%  {\footnotesize $Q$ denotes a constant-phase element.}
+\end{frame}

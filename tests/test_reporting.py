@@ -98,6 +98,8 @@ class FitReportingTests(unittest.TestCase):
                 "bic": rank + 2.0,
                 "arrangement_count": rank,
                 "combinatorial_score": rank + 2.5,
+                "combinatorial_score_e9_a0p5": 20 - rank,
+                "combinatorial_score_e18_a0p5": rank + 20,
                 "scaled_lp_bic": rank + 3.0,
                 "success": rank != 10,
                 "rand_start": "False",
@@ -369,6 +371,16 @@ class FitReportingTests(unittest.TestCase):
             self.assertEqual(document["circuit_metrics"][0]["optimizer_value"], 0.05)
             self.assertEqual(document["circuit_metrics"][0]["arrangement_count"], 1)
             self.assertEqual(document["circuit_metrics"][0]["combinatorial_score"], 3.5)
+            self.assertEqual(document["circuit_metrics"][0]["combinatorial_score_e9_a0p5"], 19)
+            self.assertEqual(document["circuit_metrics"][0]["combinatorial_score_e18_a0p5"], 21)
+            self.assertEqual(
+                document["model_selection_rankings"]["combinatorial_score_e9_a0p5"][0]["value"],
+                8,
+            )
+            self.assertEqual(
+                document["model_selection_rankings"]["combinatorial_score_e18_a0p5"][0]["value"],
+                21,
+            )
             self.assertEqual(document["circuits"]["total_attempts"], 17)
             self.assertEqual(document["circuits"]["total_function_evaluations"], 137)
             self.assertEqual(document["dataset_info"]["mode"], "pcl")

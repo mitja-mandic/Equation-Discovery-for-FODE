@@ -53,6 +53,14 @@ class RefinementSelectionTests(unittest.TestCase):
             harsher["combinatorial_score"],
             4 * np.log(scaled_lp) + 18 * 4 + .5 * np.log(3),
         )
+        self.assertAlmostEqual(
+            summary["combinatorial_score_e9_a0p5"],
+            4 * np.log(scaled_lp) + 9 * 4 + .5 * np.log(3),
+        )
+        self.assertAlmostEqual(
+            summary["combinatorial_score_e18_a0p5"],
+            4 * np.log(scaled_lp) + 18 * 4 + .5 * np.log(3),
+        )
 
     def test_inclusive_margin_and_nonfinite_errors(self):
         results = [{"mse": value} for value in [12., 10., 12.01, np.nan, np.inf]]

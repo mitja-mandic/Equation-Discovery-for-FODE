@@ -1,0 +1,94 @@
+\begin{frame}
+  \frametitle{SOFC: winning circuit structures}
+  \small
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{cl}
+    \hline
+    Model & Circuit \\
+    \hline
+    \textbf{S1} & $R_s+(R_1\parallel \mathrm{CPE}_2)+(R_3\parallel \mathrm{CPE}_4)$ \\
+    S2 & $R_s+L_1+[(\mathrm{CPE}_2+\mathrm{CPE}_3)\parallel(R_4+L_5)]$ \\
+    \textbf{S3} & $R_s+[(L_1+\mathrm{CPE}_2+\mathrm{CPE}_3)\parallel(R_4+L_5)]$ \\
+    S4 & $R_s+L_1+[(\mathrm{CPE}_2+(R_3\parallel W_4))\parallel(R_5+L_6)]$ \\
+    S5 & $R_s+[(L_1+\mathrm{CPE}_2+(R_3\parallel \mathrm{CPE}_4))\parallel(R_5+L_6)]$ \\
+    \textbf{S6} & $R_s+L_1+[R_2\parallel(\mathrm{CPE}_3+\mathrm{CPE}_4)\parallel(R_5+\mathrm{CPE}_6)]$ \\
+    \hline
+  \end{tabular}
+  \vspace{0.7em}
+
+  {\footnotesize CPE is a constant-phase element; $W$ is a Warburg element.
+  Bold models are selected by the combinatorial score at $\lambda_A=13$.}
+\end{frame}
+%
+%\begin{frame}
+%  \frametitle{SOFC: selected circuit schematics}
+%  \centering
+%  {\small Combinatorial score with $\lambda_E=9$ and $\lambda_A=13$}\par
+%  \vspace{1.2em}
+%
+%  \begin{columns}[T,onlytextwidth]
+%    \begin{column}{0.32\textwidth}
+%      \centering
+%      \textbf{5 elements}\par
+%      \textbf{S1}\par
+%      \vspace{1.0em}
+%      \begin{circuitikz}[scale=0.52,transform shape]
+%        \draw (0,0) node[ocirc]{}
+%          to[R,l=$R_s$] (1.4,0) -- (1.7,0);
+%        \draw (1.7,0) -- (1.7,0.9)
+%          to[R,l=$R_1$] (3.7,0.9) -- (3.7,0);
+%        \draw (1.7,0) -- (1.7,-0.9)
+%          to[generic,l_=$CPE_2$] (3.7,-0.9) -- (3.7,0) -- (4.0,0);
+%        \draw (4.0,0) -- (4.0,0.9)
+%          to[R,l=$R_3$] (6.0,0.9) -- (6.0,0);
+%        \draw (4.0,0) -- (4.0,-0.9)
+%          to[generic,l_=$CPE_4$] (6.0,-0.9)
+%          -- (6.0,0) node[ocirc]{};
+%      \end{circuitikz}
+%    \end{column}
+%
+%    \begin{column}{0.32\textwidth}
+%      \centering
+%      \textbf{6 elements}\par
+%      \textbf{S3}\par
+%      \vspace{1.0em}
+%      \begin{circuitikz}[scale=0.50,transform shape]
+%        \draw (0,0) node[ocirc]{}
+%          to[R,l=$R_s$] (1.4,0) -- (1.8,0);
+%        \draw (1.8,0) -- (1.8,1.0)
+%          to[L,l=$L_1$] (3.1,1.0)
+%          to[generic,l=$CPE_2$] (4.4,1.0)
+%          to[generic,l=$CPE_3$] (5.7,1.0) -- (5.7,0);
+%        \draw (1.8,0) -- (1.8,-1.0)
+%          to[R,l_=$R_4$] (3.8,-1.0)
+%          to[L,l_=$L_5$] (5.7,-1.0)
+%          -- (5.7,0) node[ocirc]{};
+%      \end{circuitikz}
+%    \end{column}
+%
+%    \begin{column}{0.32\textwidth}
+%      \centering
+%      \textbf{7 elements}\par
+%      \textbf{S6}\par
+%      \vspace{1.0em}
+%      \begin{circuitikz}[scale=0.48,transform shape]
+%        \draw (0,0) node[ocirc]{}
+%          to[R,l=$R_s$] (1.5,0)
+%          to[L,l=$L_1$] (3.0,0) -- (3.4,0);
+%        \draw (3.4,0) -- (3.4,1.4)
+%          to[R,l=$R_2$] (6.6,1.4) -- (6.6,0);
+%        \draw (3.4,0)
+%          to[generic,l=$CPE_3$] (5.0,0)
+%          to[generic,l=$CPE_4$] (6.6,0);
+%        \draw (3.4,0) -- (3.4,-1.4)
+%          to[R,l_=$R_5$] (5.0,-1.4)
+%          to[generic,l_=$CPE_6$] (6.6,-1.4)
+%          -- (6.6,0) node[ocirc]{};
+%      \end{circuitikz}
+%    \end{column}
+%  \end{columns}
+%
+%  %\vfill
+%  %{\footnotesize $Q$ denotes a constant-phase element.}
+%\end{frame}
+%

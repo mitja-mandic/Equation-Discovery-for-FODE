@@ -56,7 +56,7 @@ HEARTBEAT_SECONDS = 60
 # timeout_hours=None means no queue-imposed timeout.
 JOBS: list[dict[str, object]] = [
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_5_magnitude_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_5_lp_bic.json",
@@ -65,7 +65,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Five-element LP-BIC reference on simulated spectra 012 and 013.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_5_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e9_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_5_combinatorial_standard.json",
@@ -74,7 +74,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Five-element combinatorial selection with element weight 9.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_5_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_5_combinatorial_harsh.json",
@@ -83,7 +83,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Five-element combinatorial selection with harsh element weight 18.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_6_lp_bic.json",
@@ -92,7 +92,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Six-element LP-BIC reference on simulated spectra 012 and 013.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e9_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_6_combinatorial_standard.json",
@@ -101,7 +101,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Six-element combinatorial selection with element weight 9.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_6_combinatorial_harsh.json",
@@ -119,7 +119,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Seven-element LP-BIC reference on simulated spectra 012 and 013.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_7_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e9_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_7_combinatorial_standard.json",
@@ -128,7 +128,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Seven-element combinatorial selection with element weight 9.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_7_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_7_combinatorial_harsh.json",
@@ -137,7 +137,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Seven-element combinatorial selection with harsh element weight 18.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "real_battery_sofc_no_G_relaxed_5_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_real_battery_sofc.csv",
         "settings_path": "experiments/weekend_20261120/settings_real_no_G_5_combinatorial_harsh.json",
@@ -146,7 +146,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Harsh-penalty rerun of the existing five-element real-data campaign.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "real_battery_sofc_no_G_relaxed_6_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_real_battery_sofc.csv",
         "settings_path": "experiments/weekend_20261120/settings_real_no_G_6_combinatorial_harsh.json",
@@ -164,7 +164,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Seven-element match to the existing real-data five- and six-element magnitude-scaling campaigns.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "real_battery_sofc_no_G_relaxed_7_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e18_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_real_battery_sofc.csv",
         "settings_path": "experiments/weekend_20261120/settings_real_no_G_7_combinatorial_harsh.json",
