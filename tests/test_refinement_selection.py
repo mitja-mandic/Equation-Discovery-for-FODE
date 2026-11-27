@@ -153,6 +153,31 @@ class RefinementSelectionTests(unittest.TestCase):
                     self.assertEqual(call.args[2], circuits[i])
                     self.assertEqual(call.args[3], attempts[i]["parameters"])
 
+    def test_refine_all_bypasses_first_round_cutoff(self):
+        circuits = [SeriesResistance(f"R{i}") for i in range(3)]
+        status = SimpleNamespace(success=True, status=1, message="test", nfev=1)
+        attempts = [
+            {"parameters": {f"R{i}": 1. + i}, "result": status,
+             "score": float(i + 1), "optimizer_value": float(i + 1),
+             "start_index": 0}
+            for i in range(3)
+        ]
+        with patch.object(
+            train_refactored, "fit_circuit_parameters_random_start", side_effect=attempts,
+        ), patch.object(
+            train_refactored, "finalize_fit", side_effect=attempts,
+        ) as refine:
+            results, _, refined = train_refactored.compare_circuits(
+                circuits, {1: 3}, np.array([1., 2.]),
+                np.full(2, 1. + 0.1j), np.ones(2), np.ones(2), None,
+                reoptimization_error_margin=0, refine_all=True,
+            )
+        self.assertEqual(len(refined), len(results))
+        self.assertEqual(refine.call_count, len(circuits))
+        self.assertEqual(
+            [call.args[2] for call in refine.call_args_list], circuits,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

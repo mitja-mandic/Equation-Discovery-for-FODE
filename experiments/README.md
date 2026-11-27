@@ -41,6 +41,8 @@ collection, grammar, maximum element count, residual scale, scatter floor,
 both ranking metrics. The optional `combinatorial_element_weight` and
 `combinatorial_arrangement_weight` fields override the score penalties and are
 saved in every result summary; older settings files use the current code defaults.
+Set the optional `refine_all` field to `true` to refine every circuit regardless
+of the margin; omitted or `false` retains the usual first-round filter.
 Each new summary also includes LP-BIC, element-weight-9, and element-weight-18
 top-ten rankings computed from the same fitted circuits.
 `spectrum_column_index` is optional: `null` uses the
@@ -100,7 +102,7 @@ Results/campaigns/baseline_01/
       run.json
       Results/
         fit_results/       # first_round and refined JSON summaries
-        Plots/Nyquists/   # first_round and refined plots
+        Plots/Nyquists/   # refined plots
         Plots/Residuals/  # first_round and refined residual plots
     pcl_eis_bank1_20251112-103715_batt_1/
       ...

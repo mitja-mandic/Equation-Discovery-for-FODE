@@ -100,6 +100,7 @@ class FitReportingTests(unittest.TestCase):
                 "combinatorial_score": rank + 2.5,
                 "combinatorial_score_e9_a0p5": 20 - rank,
                 "combinatorial_score_e18_a0p5": rank + 20,
+                "scaled_lp_error": rank + 0.25,
                 "scaled_lp_bic": rank + 3.0,
                 "success": rank != 10,
                 "rand_start": "False",
@@ -406,13 +407,35 @@ class FitReportingTests(unittest.TestCase):
             self.assertEqual(document["top_circuits"][0]["lp_error"], 0.3)
             self.assertEqual(len([row for row in document["circuit_metrics"] if "scaled_lp_bic" in row]), 12)
             self.assertEqual(document["circuit_metrics"][0]["scaled_lp_bic"], 4.0)
+            self.assertEqual(document["circuit_metrics"][0]["scaled_lp_error"], 1.25)
             self.assertEqual(document["top_circuits"][0]["scaled_lp_bic"], 4.0)
+            self.assertEqual(document["top_circuits"][0]["scaled_lp_error"], 1.25)
             self.assertEqual(document["top_circuits"][0]["optimizer_value"], 0.05)
             self.assertEqual(document["top_circuits"][0]["aic"], 2.0)
             self.assertEqual(document["top_circuits"][0]["ebic"], 4.5)
             self.assertEqual(document["top_circuits"][0]["predicted_impedance_ohm"]["real"], [1.01, 1.51])
             self.assertEqual(document["top_circuits"][0]["total_function_evaluations"], 60)
             self.assertEqual(document["associated_residual_plot"], "Plots/Residuals/example_residuals.png")
+
+            export_fit_summary(
+                results=self.results,
+                output_path=output_path,
+                plot_path=None,
+                dataset_path="data/spectrum/example.npz",
+                circuit_path="data/circuits/relaxed_elements_5.json",
+                grammar_name="relaxed_elements",
+                maximum_elements=5,
+                optimizer="least_squares",
+                optimizer_settings={},
+                frequency=self.frequency,
+                ranking_metric="bic",
+                run_settings={},
+                fit_stage="first_round",
+            )
+            first_round = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertIsNone(first_round["associated_plot"])
+            self.assertEqual(first_round["circuits_shown_in_plot"], 0)
+            self.assertIsNone(first_round["top_circuits"][0]["plot_label"])
 
     def test_delta_bic_uses_lowest_bic_even_when_ranked_by_mse(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

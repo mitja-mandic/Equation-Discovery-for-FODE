@@ -40,7 +40,7 @@ from experiments import run_experiments  # noqa: E402
 # CONFIGURATION — edit this section to define an overnight queue.
 # =============================================================================
 
-QUEUE_NAME = "weekend_simulated_comparison_and_real_7_20261120"
+QUEUE_NAME = "weekend_full_refit_5_6_20261127"
 
 # Continue to later jobs if one job fails. Failed jobs are recorded, not retried.
 CONTINUE_AFTER_FAILURE = True
@@ -110,7 +110,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Six-element combinatorial selection with harsh element weight 18.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "simulated_012_013_no_G_relaxed_7_magnitude_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_simulated_012_013.csv",
         "settings_path": "experiments/weekend_20261120/settings_no_G_7_lp_bic.json",
@@ -155,7 +155,7 @@ JOBS: list[dict[str, object]] = [
         "notes": "Harsh-penalty rerun of the existing six-element real-data campaign.",
     },
     {
-        "enabled": True,
+        "enabled": False,
         "campaign_id": "real_battery_sofc_no_G_relaxed_7_magnitude_soft_l1_fscale_0p001_optimizer_value_combinatorial_score_e9_a0p5_6starts_20261120",
         "plan_path": "experiments/weekend_20261120/plan_real_battery_sofc.csv",
         "settings_path": "experiments/weekend_20261120/settings_real_no_G_7_combinatorial_standard.json",
@@ -171,6 +171,50 @@ JOBS: list[dict[str, object]] = [
         "settings_overrides": {},
         "timeout_hours": None,
         "notes": "Seven-element real-data campaign with harsh element weight 18.",
+    },
+    {
+        "enabled": True,
+        "campaign_id": "weekend_20261127_no_G_relaxed_5_full_refit",
+        "plan_path": "experiments/weekend_20261127/plan.csv",
+        "settings_path": "experiments/weekend_20261120/settings_no_G_5_lp_bic.json",
+        "settings_overrides": {"refine_all": True},
+        "timeout_hours": 8,
+        "notes": "Full refit of four simulated and eight real datasets with up to five elements.",
+    },
+    {
+        "enabled": True,
+        "campaign_id": "weekend_20261127_no_G_relaxed_6_full_refit",
+        "plan_path": "experiments/weekend_20261127/plan.csv",
+        "settings_path": "experiments/weekend_20261120/settings_no_G_6_lp_bic.json",
+        "settings_overrides": {"refine_all": True},
+        "timeout_hours": 24,
+        "notes": "Full refit of four simulated and eight real datasets with up to six elements.",
+    },
+    {
+        "enabled": True,
+        "campaign_id": "weekend_20261127_no_G_no_W_relaxed_5_full_refit",
+        "plan_path": "experiments/weekend_20261127/plan.csv",
+        "settings_path": "experiments/weekend_20261120/settings_no_G_5_lp_bic.json",
+        "settings_overrides": {
+            "circuit_path": "data/circuits/no_G_no_W_relaxed_elements_5.json",
+            "grammar": "no_G_no_W_relaxed",
+            "refine_all": True,
+        },
+        "timeout_hours": 8,
+        "notes": "Full refit of the same 12 datasets with up to five elements and no W.",
+    },
+    {
+        "enabled": True,
+        "campaign_id": "weekend_20261127_no_G_no_W_relaxed_6_full_refit",
+        "plan_path": "experiments/weekend_20261127/plan.csv",
+        "settings_path": "experiments/weekend_20261120/settings_no_G_6_lp_bic.json",
+        "settings_overrides": {
+            "circuit_path": "data/circuits/no_G_no_W_relaxed_elements_6.json",
+            "grammar": "no_G_no_W_relaxed",
+            "refine_all": True,
+        },
+        "timeout_hours": 24,
+        "notes": "Full refit of the same 12 datasets with up to six elements and no W.",
     },
 ]
 

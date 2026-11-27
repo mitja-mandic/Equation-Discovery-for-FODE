@@ -19,6 +19,29 @@ GRAMMAR_SOURCES = {
         Element -> 'CPE'
         Element -> 'W'
     """,
+    "relaxed_no_G": """
+        Circuit -> 'Rs'
+        Circuit -> 'Rs' '+' Network
+
+        Network -> Element
+        Network -> '(' Network '+' Network ')'
+        Network -> '(' Network '||' Network ')'
+        Element -> 'R'
+        Element -> 'L'
+        Element -> 'CPE'
+        Element -> 'W'
+    """,
+    "no_G_no_W_relaxed": """
+        Circuit -> 'Rs'
+        Circuit -> 'Rs' '+' Network
+
+        Network -> Element
+        Network -> '(' Network '+' Network ')'
+        Network -> '(' Network '||' Network ')'
+        Element -> 'R'
+        Element -> 'L'
+        Element -> 'CPE'
+    """,
     "compact_hybrid": """
         Circuit -> 'Rs'
         Circuit -> 'Rs' '+' Network

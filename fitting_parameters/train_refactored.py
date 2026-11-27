@@ -33,11 +33,11 @@ RESIDUAL_SCALE = "magnitude"
 # Combinatorial ranking score: n*log(MSE) + element weight*elements
 # + arrangement weight*log(distinct arrangements).
 COMBINATORIAL_ELEMENT_WEIGHT = 9
-COMBINATORIAL_ARRANGEMENT_WEIGHT = 0.5
+COMBINATORIAL_ARRANGEMENT_WEIGHT = 15
 
-NUMBER_INITIAL_STARTS = 6
+NUMBER_INITIAL_STARTS = 9
 RANDOM_SEED = 42
-INITIAL_MAX_NFEV_PER_PARAMETER = 15
+INITIAL_MAX_NFEV_PER_PARAMETER = 10
 
 LEAST_SQUARES_SETTINGS = {
     "x_scale": "jac",
@@ -355,16 +355,18 @@ def compare_circuits(
     final_least_squares_settings=FINAL_LEAST_SQUARES_SETTINGS,
     number_starts=NUMBER_INITIAL_STARTS, random_seed=RANDOM_SEED,
     sort_first="optimizer_value", sort_second="bic",
+    refine_all=False,
     combinatorial_element_weight=COMBINATORIAL_ELEMENT_WEIGHT,
     combinatorial_arrangement_weight=COMBINATORIAL_ARRANGEMENT_WEIGHT,
 ):
-    """Rank and refine candidates within a margin of the chosen first-round metric.
+    """Rank circuits and refine either selected candidates or every circuit.
 
     Scatter and optimizer arguments retain the original public interface.
     scale_type selects unscaled, repeated-measurement scatter, component-relative,
     or shared impedance-magnitude residuals for every fitting stage.
     optimizer_value is SciPy's loss per complex frequency and is the default
     first-round ranking metric; other ranking metrics remain available.
+    refine_all bypasses the first-round cutoff while retaining its ranking.
     """
     if not np.isfinite(reoptimization_error_margin) or reoptimization_error_margin < 0:
         raise ValueError("reoptimization_error_margin must be finite and nonnegative")
@@ -405,9 +407,18 @@ def compare_circuits(
 
     results.sort(key=lambda result: result[sort_first])
     best_results = []
-    refinement_candidates = select_refinement_candidates(results, reoptimization_error_margin, sort_first)
+    refinement_candidates = (
+        results if refine_all else select_refinement_candidates(
+            results, reoptimization_error_margin, sort_first,
+        )
+    )
+    selection_description = (
+        "because --refine-all is enabled"
+        if refine_all
+        else f"within {reoptimization_error_margin:.1%} of the best first-round {sort_first.upper()}"
+    )
     print(f"\nReoptimizing {len(refinement_candidates)}/{len(results)} circuits "
-          f"within {reoptimization_error_margin:.1%} of the best first-round {sort_first.upper()}.", flush=True)
+          f"{selection_description}.", flush=True)
     for result in refinement_candidates:
         circuit = result["circuit"]
         optimized = finalize_fit(

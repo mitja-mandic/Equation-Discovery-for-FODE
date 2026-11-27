@@ -85,6 +85,25 @@ class CircuitExportTests(unittest.TestCase):
             for circuit in load_circuits(path):
                 self.assertNotIn("G", count_element_types(circuit))
 
+    def test_no_g_no_w_relaxed_export_contains_only_allowed_elements(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = export_element_range(
+                grammar_name="no_G_no_W_relaxed",
+                minimum_elements=4,
+                maximum_elements=4,
+                output_directory=temporary_directory,
+            )[0]
+
+            document = json.loads(path.read_text(encoding="utf-8"))
+            circuits = load_circuits(path)
+
+            self.assertEqual(path.name, "no_G_no_W_relaxed_elements_4.json")
+            self.assertEqual(document["grammar"]["name"], "no_G_no_W_relaxed")
+            self.assertEqual(set(document["elements_used"]), {"Rs", "R", "L", "CPE"})
+            self.assertEqual({element_count(circuit) for circuit in circuits}, {1, 2, 3, 4})
+            for circuit in circuits:
+                self.assertTrue(set(count_element_types(circuit)) <= {"Rs", "R", "L", "CPE"})
+
     def test_loader_accepts_existing_version_two_exports(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "legacy.json"

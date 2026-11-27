@@ -15,6 +15,19 @@ class CircuitGrammarTests(unittest.TestCase):
             with self.subTest(grammar=name):
                 self.assertIsNotNone(get_grammar(name))
 
+    def test_no_g_no_w_relaxed_uses_only_r_l_and_cpe(self):
+        sentences = {
+            tuple(tokens)
+            for tokens in generate(get_grammar("no_G_no_W_relaxed"), depth=6)
+        }
+
+        self.assertIn(("Rs",), sentences)
+        for element in ("R", "L", "CPE"):
+            self.assertIn(("Rs", "+", element), sentences)
+        self.assertIn(("Rs", "+", "(", "R", "||", "CPE", ")"), sentences)
+        self.assertTrue(sentences)
+        self.assertTrue(all("W" not in tokens and "G" not in tokens for tokens in sentences))
+
     def test_compact_hybrid_expands_motifs_and_raw_elements(self):
         sentences = {
             tuple(tokens)

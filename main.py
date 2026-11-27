@@ -171,6 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--number-starts", type=positive_int, help = "Number of stratified initial values. Default 5",default=NUMBER_INITIAL_STARTS)
     parser.add_argument("--random-seed", type=nonnegative_int, default=RANDOM_SEED, metavar="SEED")
     parser.add_argument("--reoptimization-error-margin", type=nonnegative_float, help = "Fractional margin for first-round error metrics when selecting circuits for refinement",default=REOPTIMIZATION_ERROR_MARGIN)
+    parser.add_argument("--refine-all", action="store_true", help="Refine every fitted circuit, ignoring the first-round selection margin")
     parser.add_argument(
         "--combinatorial-element-weight", type=nonnegative_float,
         default=COMBINATORIAL_ELEMENT_WEIGHT,
@@ -409,6 +410,7 @@ def main(argv: list[str] | None = None) -> None:
         final_least_squares_settings=final_settings,
         number_starts=args.number_starts, random_seed=args.random_seed,
         sort_first=sort_first_round, sort_second=sort_second_round,
+        refine_all=args.refine_all,
         combinatorial_element_weight=args.combinatorial_element_weight,
         combinatorial_arrangement_weight=args.combinatorial_arrangement_weight,
     )
@@ -480,14 +482,25 @@ def main(argv: list[str] | None = None) -> None:
     )
 
 
-    plot_circuit_fits(
-        measured_impedance=measured_impedance,
-        results=results,
-        output_path=plot_path,
-        reference_impedance=reference_impedance,
-        reference_label=reference_circuit,
-        save_output = SAVE_RESULTS, show=args.show_plots,
-        plot_title=args.plot_title
+    if args.show_plots:
+        plot_circuit_fits(
+            measured_impedance=measured_impedance,
+            results=results,
+            output_path=plot_path,
+            reference_impedance=reference_impedance,
+            reference_label=reference_circuit,
+            save_output=False, show=True,
+            plot_title=args.plot_title,
+        )
+
+    dataset_label = selected_data_path.stem
+    if selected_channel is not None:
+        dataset_label += f"/{selected_channel}"
+    final_plot_title = (
+        f"{args.final_plot_title}\n"
+        f"{dataset_label} | {grammar_type}, up to {nr_elements} elements | "
+        f"{args.loss}, {RESIDUAL_SCALE} scaling, f_scale={args.f_scale:g} | "
+        f"{args.number_starts} starts | ranked by {sort_second_round}"
     )
 
     plot_circuit_fits(
@@ -497,7 +510,7 @@ def main(argv: list[str] | None = None) -> None:
         reference_impedance=reference_impedance,
         reference_label=reference_circuit,
         save_output = SAVE_RESULTS, show=args.show_plots,
-        plot_title=args.final_plot_title
+        plot_title=final_plot_title
     )
 
     residual_paths = {}
@@ -535,11 +548,12 @@ def main(argv: list[str] | None = None) -> None:
             "combinatorial_element_weight": args.combinatorial_element_weight,
             "combinatorial_arrangement_weight": args.combinatorial_arrangement_weight,
             "reoptimization_error_margin": args.reoptimization_error_margin,
+            "refine_all": args.refine_all,
         }
         export_fit_summary(
             results=results,
             output_path=summary_path,
-            plot_path=plot_path,
+            plot_path=None,
             dataset_path=selected_data_path,
             circuit_path=CIRCUIT_PATH,
             grammar_name=collection_name,
@@ -571,7 +585,6 @@ def main(argv: list[str] | None = None) -> None:
             residual_plot_path=residual_paths["refined"],
         )
 
-        print(f"Saved plot first round: {plot_path}")
         print(f"Saved fit summary first round: {summary_path}")
         print(f"Saved plot second round: {plot_path_converged}")
         print(f"Saved fit summary second round: {summary_path_converged}")

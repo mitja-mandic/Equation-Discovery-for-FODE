@@ -1,0 +1,13 @@
+dataset_id,format,path,channel,enabled,notes
+simulated_spectrum_008,simulated,data/simulation/generated/simulated_spectrum_008.npz,,1,Previously used SOFC simulation
+simulated_spectrum_009,simulated,data/simulation/generated/simulated_spectrum_009.npz,,1,Previously used battery simulation
+simulated_spectrum_012,simulated,data/simulation/generated/simulated_spectrum_012.npz,,1,Previously used simulation
+simulated_spectrum_013,simulated,data/simulation/generated/simulated_spectrum_013.npz,,1,Previously used simulation
+spectrum_eis_20200224_230006,spectrum,data/spectrum/eis_20200224_230006.npz,,1,Additional early SOFC spectrum
+spectrum_eis_20200225_230006,spectrum,data/spectrum/eis_20200225_230006.npz,,1,Additional middle SOFC spectrum
+spectrum_eis_20200226_230006,spectrum,data/spectrum/eis_20200226_230006.npz,,1,Previously used SOFC baseline
+spectrum_eis_20200227_070006,spectrum,data/spectrum/eis_20200227_070006.npz,,1,Additional late SOFC spectrum
+pcl_eis_bank1_20250703-161359_batt_1,pcl,data/battery/EIS_mitja/eis_bank1_20250703-161359.pcl,batt_1,1,Additional early battery spectrum
+pcl_eis_bank1_20250901-172012_batt_1,pcl,data/battery/EIS_mitja/eis_bank1_20250901-172012.pcl,batt_1,1,Additional middle battery spectrum
+pcl_eis_bank1_20251016-084621_batt_1,pcl,data/battery/EIS_mitja/eis_bank1_20251016-084621.pcl,batt_1,1,Previously used battery baseline
+pcl_eis_bank1_20251126-004055_batt_1,pcl,data/battery/EIS_mitja/eis_bank1_20251126-004055.pcl,batt_1,1,Additional late battery spectrum

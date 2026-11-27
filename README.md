@@ -177,8 +177,7 @@ Use the actual filename printed by the simulator.
 ## Generate circuit collections
 
 The bundled `no_G_relaxed` collection can be used directly. To generate a new
-cumulative collection with one of the exporter-supported grammars (`relaxed`,
-`compact_hybrid`, or `compact_only_blocks`), run:
+cumulative collection with an exporter-supported grammar, run:
 
 ```bash
 python -m Circuit_generation.circuit_export --grammar relaxed --element-range 3 5 --output-directory data/circuits
@@ -189,6 +188,13 @@ physical elements, including the mandatory series resistance `Rs`. For example,
 `relaxed_elements_5.json` contains models with one through five elements.
 Collection sizes grow combinatorially, so inspect smaller exports before fitting
 larger element limits.
+
+Use `no_G_no_W_relaxed` for relaxed circuits made from `Rs`, `R`, `L`, and `CPE`
+only:
+
+```bash
+python -m Circuit_generation.circuit_export --grammar no_G_no_W_relaxed --element-range 4 4 --output-directory data/circuits
+```
 
 To fit a generated collection, either match its name and maximum element count:
 
@@ -260,6 +266,11 @@ for each circuit is also selected by `optimizer_value`. The default margin is
 0.20 (20%); a margin of zero includes only candidates tied for the lowest score. Should you
 choose to sort by BIC-related metric in the first round, a hard coded delta of 10 is
 implemented in the model_selection.py file.
+
+Pass `--refine-all` to refine every first-round circuit from its best start,
+regardless of the first-round margin or ranking metric. This can substantially
+increase runtime for large circuit collections. Saved summaries record
+`refine_all` in `run_settings`.
 
 The refined results are sorted by BIC by default to account for circuit complexity.
 Pass `--sort-second-round optimizer_value` to rank them by fit loss alone.

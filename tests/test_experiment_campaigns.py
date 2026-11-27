@@ -28,7 +28,7 @@ class ExperimentCampaignTests(unittest.TestCase):
         self.plan_path = self.root / "plan.csv"
         self.settings_path = self.root / "settings.json"
         settings = {key: 1 for key in campaign.SETTINGS_FLAGS}
-        settings.update(circuit_path="data/circuits/models.json", loss="linear")
+        settings.update(circuit_path="data/circuits/models.json", loss="linear", refine_all=False)
         self.settings_path.write_text(json.dumps(settings), encoding="utf-8")
 
     def test_prepare_selects_only_enabled_rows_and_preserves_plan(self):
@@ -81,10 +81,12 @@ class ExperimentCampaignTests(unittest.TestCase):
         del settings["spectrum_column_index"]
         del settings["combinatorial_element_weight"]
         del settings["combinatorial_arrangement_weight"]
+        del settings["refine_all"]
         self.settings_path.write_text(json.dumps(settings), encoding="utf-8")
         loaded = campaign.load_settings(self.settings_path)
         self.assertEqual(loaded["loss"], "soft_l1")
         self.assertIsNone(loaded["spectrum_column_index"])
+        self.assertFalse(loaded["refine_all"])
         self.assertEqual(
             loaded["combinatorial_element_weight"],
             campaign.COMBINATORIAL_ELEMENT_WEIGHT,
@@ -93,6 +95,18 @@ class ExperimentCampaignTests(unittest.TestCase):
             loaded["combinatorial_arrangement_weight"],
             campaign.COMBINATORIAL_ARRANGEMENT_WEIGHT,
         )
+
+    def test_refine_all_setting_adds_flag(self):
+        settings = json.loads(self.settings_path.read_text(encoding="utf-8"))
+        settings["refine_all"] = True
+        self.settings_path.write_text(json.dumps(settings), encoding="utf-8")
+        loaded = campaign.load_settings(self.settings_path)
+        row = {"format": "spectrum", "path": "data/spectrum/sample.npz", "channel": ""}
+        self.assertIn("--refine-all", campaign.build_command(row, loaded, self.root / "results"))
+        settings["refine_all"] = "true"
+        self.settings_path.write_text(json.dumps(settings), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "refine_all"):
+            campaign.load_settings(self.settings_path)
 
     def test_direct_spectrum_plan_passes_column_selection(self):
         campaign.prepare_plan(self.plan_path)

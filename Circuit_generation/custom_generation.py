@@ -71,6 +71,11 @@ def grammar_base_networks(grammar_name: str) -> tuple[CircuitNode, ...]:
             Warburg(),
             Inductor(),
         ),
+        "no_G_no_W_relaxed": (
+            Resistor(),
+            CPE(),
+            Inductor(),
+        ),
         "compact_hybrid": (
             randles,
             zarc,

@@ -34,6 +34,7 @@ SETTINGS_FLAGS = {
     "number_starts": "--number-starts",
     "random_seed": "--random-seed",
     "reoptimization_error_margin": "--reoptimization-error-margin",
+    "refine_all": "--refine-all",
     "combinatorial_element_weight": "--combinatorial-element-weight",
     "combinatorial_arrangement_weight": "--combinatorial-arrangement-weight",
     "sort_first_round": "--sort-first-round",
@@ -115,16 +116,20 @@ def load_settings(path: Path) -> dict[str, object]:
     optional = {
         "loss", "spectrum_column_index", "combinatorial_element_weight",
         "combinatorial_arrangement_weight",
+        "refine_all",
     }
     required = set(SETTINGS_FLAGS) - optional
     if not isinstance(settings, dict) or not required <= set(settings) <= set(SETTINGS_FLAGS):
         raise ValueError(
             f"Settings must contain: {', '.join(sorted(required))}; "
-            "loss, spectrum_column_index, and combinatorial weights are optional "
+            "loss, spectrum_column_index, refine_all, and combinatorial weights are optional "
             "for older campaigns"
         )
     settings.setdefault("loss", "soft_l1")
     settings.setdefault("spectrum_column_index", None)
+    settings.setdefault("refine_all", False)
+    if not isinstance(settings["refine_all"], bool):
+        raise ValueError("refine_all must be true or false")
     settings.setdefault("combinatorial_element_weight", COMBINATORIAL_ELEMENT_WEIGHT)
     settings.setdefault(
         "combinatorial_arrangement_weight", COMBINATORIAL_ARRANGEMENT_WEIGHT,
@@ -150,6 +155,10 @@ def build_command(row: dict[str, str], settings: dict[str, object], output_root:
         command.extend(("--channel", row["channel"]))
     for key, flag in SETTINGS_FLAGS.items():
         value = settings[key]
+        if key == "refine_all":
+            if value:
+                command.append(flag)
+            continue
         if value is None or (key == "spectrum_column_index" and row["format"] != "spectrum_direct"):
             continue
         if key == "circuit_path":

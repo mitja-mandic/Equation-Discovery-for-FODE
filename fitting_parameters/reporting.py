@@ -327,7 +327,7 @@ def export_fit_summary(
     results: Sequence[Mapping[str, Any]],
     output_path: str | Path,
     *,
-    plot_path: str | Path,
+    plot_path: str | Path | None,
     dataset_path: str | Path,
     circuit_path: str | Path,
     grammar_name: str,
@@ -358,7 +358,7 @@ def export_fit_summary(
         if rank <= 10:
             top_circuits.append({
                 **metrics,
-                "plot_label": _circuit_plot_label(rank, result["circuit"]) if rank <= 5 else None,
+                "plot_label": _circuit_plot_label(rank, result["circuit"]) if plot_path is not None and rank <= 5 else None,
                 "predicted_impedance_ohm": _complex_json_array(result["predicted_impedance"]),
             })
 
@@ -406,9 +406,9 @@ def export_fit_summary(
                 for result in results
             ),
         },
-        "associated_plot": str(plot_path),
+        "associated_plot": str(plot_path) if plot_path is not None else None,
         "associated_residual_plot": str(residual_plot_path) if residual_plot_path is not None else None,
-        "circuits_shown_in_plot": min(5, len(results)),
+        "circuits_shown_in_plot": min(5, len(results)) if plot_path is not None else 0,
         "circuit_metrics": circuit_metrics,
         "top_circuits": top_circuits,
         "model_selection_rankings": {
@@ -491,6 +491,7 @@ def _fit_metric_record(
         "relative_mse": _optional_json_number(relative_mse),
         "relative_rmse": _optional_json_number(sqrt(relative_mse) if relative_mse is not None else None),
         "lp_error": _optional_json_number(result.get("lp_error")),
+        "scaled_lp_error": _optional_json_number(result.get("scaled_lp_error")),
         "aic": _optional_json_number(result.get("aic")),
         "bic": _json_number(result["bic"]),
         "combinatorial_score": _optional_json_number(

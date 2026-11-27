@@ -44,6 +44,7 @@ class MainEntrypointTests(unittest.TestCase):
                 "--f-scale", "1.5", "--loss", "linear", "--number-starts", "3", "--random-seed", "7",
                 "--sort-first-round", "lp_error", "--sort-second-round", "mse",
                 "--reoptimization-error-margin", "0.3",
+                "--refine-all",
                 "--combinatorial-element-weight", "18",
                 "--combinatorial-arrangement-weight", "0.75",
                 "--save-results", "--no-show-plots",
@@ -52,6 +53,7 @@ class MainEntrypointTests(unittest.TestCase):
         self.assertEqual(kwargs["scale_type"], "scatter")
         self.assertEqual(kwargs["number_starts"], 3)
         self.assertEqual(kwargs["random_seed"], 7)
+        self.assertTrue(kwargs["refine_all"])
         self.assertEqual(kwargs["combinatorial_element_weight"], 18)
         self.assertEqual(kwargs["combinatorial_arrangement_weight"], 0.75)
         self.assertEqual(kwargs["least_squares_settings"]["f_scale"], 1.5)
@@ -63,6 +65,11 @@ class MainEntrypointTests(unittest.TestCase):
             main.FINAL_LEAST_SQUARES_SETTINGS["max_nfev"],
         )
         self.assertFalse(plot.call_args.kwargs["show"])
+        plot.assert_called_once()
+        self.assertTrue(plot.call_args.kwargs["save_output"])
+        title = plot.call_args.kwargs["plot_title"]
+        for detail in ("external", "no_G_relaxed", "5 elements", "linear", "scatter", "f_scale=1.5", "3 starts", "mse"):
+            self.assertIn(detail, title)
         self.assertEqual(residual_plot.call_args.kwargs["f_scale"], 1.5)
         self.assertEqual(residual_plot.call_args.kwargs["loss"], "linear")
         self.assertEqual(report.call_count, 2)
@@ -71,6 +78,7 @@ class MainEntrypointTests(unittest.TestCase):
         self.assertEqual(refined_report.kwargs["ranking_metric"], "mse")
         self.assertEqual(initial_report.kwargs["fit_stage"], "first_round")
         self.assertEqual(refined_report.kwargs["fit_stage"], "refined")
+        self.assertIsNone(initial_report.kwargs["plot_path"])
         for call in (initial_report, refined_report):
             self.assertEqual(call.kwargs["optimizer"], "least_squares")
             self.assertEqual(call.kwargs["run_settings"]["residual_scale"], "scatter")
@@ -87,6 +95,7 @@ class MainEntrypointTests(unittest.TestCase):
             self.assertEqual(call.kwargs["run_settings"]["combinatorial_element_weight"], 18)
             self.assertEqual(call.kwargs["run_settings"]["combinatorial_arrangement_weight"], 0.75)
             self.assertEqual(call.kwargs["run_settings"]["reoptimization_error_margin"], 0.3)
+            self.assertTrue(call.kwargs["run_settings"]["refine_all"])
             self.assertEqual(call.kwargs["dataset_info"]["mode"], "spectrum")
             self.assertEqual(call.kwargs["dataset_info"]["frequency_hz"], [1.0])
             self.assertEqual(call.kwargs["dataset_info"]["measured_impedance_ohm"]["real"], [2.0])
@@ -113,6 +122,7 @@ class MainEntrypointTests(unittest.TestCase):
         defaults = main.build_parser().parse_args([])
         self.assertEqual(defaults.sort_first_round, "optimizer_value")
         self.assertEqual(defaults.sort_second_round, "bic")
+        self.assertFalse(defaults.refine_all)
         options = main.build_parser().parse_args([
             "--sort-first-round", "optimizer_value",
             "--sort-second-round", "optimizer_value",
