@@ -1,0 +1,3 @@
+dataset_id,format,path,channel,enabled,notes
+simulated_sofc_008_relative_only,simulated,data/simulation/generated/simulated_spectrum_008_relative_only_20261201.npz,,1,Original 008 SOFC circuit with relative noise only; absolute floor removed
+simulated_battery_009_relative_only,simulated,data/simulation/generated/simulated_spectrum_009_relative_only_20261201.npz,,1,Original 009 battery circuit with relative noise only; absolute floor removed

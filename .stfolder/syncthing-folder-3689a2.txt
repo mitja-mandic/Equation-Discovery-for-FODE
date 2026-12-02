@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: Equation-Discovery-for-FODE
+created: 2026-12-02T16:07:15+01:00

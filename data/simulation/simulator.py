@@ -84,13 +84,11 @@ def simulate(
     *,
     repeats: int = 20,
     relative_noise: float = 0.0,
-    absolute_noise_ohm: float = 0.0,
     seed: int | None = 42,
 ) -> Spectrum:
     """Evaluate a circuit and add independent Gaussian real/imaginary noise.
 
-    Each component has standard deviation
-    hypot(relative_noise * abs(Z_clean), absolute_noise_ohm).
+    Each component has standard deviation relative_noise * abs(Z_clean).
     Thus relative_noise=0.01 means 1% of |Z| per component per repeat;
     it is not the noise level of the median used by the fitter.
     """
@@ -102,15 +100,14 @@ def simulate(
         raise ValueError("Frequencies must be finite and positive.")
     if not isinstance(repeats, (int, np.integer)) or repeats < 1:
         raise ValueError("repeats must be a positive integer.")
-    for name, value in (("relative_noise", relative_noise), ("absolute_noise_ohm", absolute_noise_ohm)):
-        if not np.isfinite(value) or value < 0:
-            raise ValueError(f"{name} must be finite and nonnegative.")
+    if not np.isfinite(relative_noise) or relative_noise < 0:
+        raise ValueError("relative_noise must be finite and nonnegative.")
 
     with np.errstate(over="raise", divide="raise", invalid="raise"):
         clean = np.asarray(circuit.impedance(2 * np.pi * frequency, parameters), dtype=complex)
     if clean.shape != frequency.shape or not np.all(np.isfinite(clean)):
         raise ValueError("Circuit produced invalid impedance; check parameters and frequency limits.")
-    sigma = np.hypot(relative_noise * np.abs(clean), absolute_noise_ohm)
+    sigma = relative_noise * np.abs(clean)
     rng = np.random.default_rng(seed)
     shape = (frequency.size, repeats)
     noise = sigma[:, None] * (rng.normal(size=shape) + 1j * rng.normal(size=shape))
@@ -122,9 +119,8 @@ def simulate(
         "impedance_unit": "ohm",
         "repeats": int(repeats),
         "relative_noise": float(relative_noise),
-        "absolute_noise_ohm": float(absolute_noise_ohm),
         "seed": None if seed is None else int(seed),
-        "noise_model": "independent Gaussian real/imag; sigma=hypot(relative*abs(Z_clean), absolute)",
+        "noise_model": "independent Gaussian real/imag; sigma=relative*abs(Z_clean)",
     }
     return Spectrum(frequency.copy(), clean, measurements, sigma, metadata)
 
@@ -175,7 +171,6 @@ def plot_spectrum(spectrum: Spectrum) -> "Figure":
     circuit_title = textwrap.fill(f"Generating circuit: {spectrum.metadata['circuit']}", width=110)
     noise_title = (
         f"Noise per real/imag component: {100 * spectrum.metadata['relative_noise']:g}% of |Z|"
-        f"; absolute floor: {spectrum.metadata['absolute_noise_ohm']:g} ohm"
         f"; repeats: {spectrum.metadata['repeats']}"
     )
     title_lines = circuit_title.count("\n") + 2

@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber report"] 1795182321.86641 "report.bcf" "report.bbl" "report" 1795184492.24402 0
-  "references.bib" 1794490819.57839 9699 016ff77204052c0eb04620aac1826374 ""
-  "report.bcf" 1795184492.09294 108167 f6d002e6367419793ffb0183d56022e0 "pdflatex"
+["biber report"] 0 "report.bcf" "report.bbl" "report" 1796137545.89344 -1
+  "references.bib" 1796132075.97266 10089 0c52e2b06149ec777104a073d724f0e7 ""
+  "report.bcf" 1796137545.59195 108511 ecda4f0937ed1d1197d3950eba94199b "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1795184485.15637 "/home/mitek/Work/Equation-Discovery-for-FODE/Reports/report/report.tex" "report.pdf" "report" 1795184492.2444 0
+["pdflatex"] 1796137532.3781 "/home/mitek/Work/Equation-Discovery-for-FODE/Reports/report/report.tex" "report.pdf" "report" 1796137545.89404 0
   "../../Results/campaigns/real_pcl_sofc_no_G_relaxed_5_soft_l1_scatter_fscale_0p001_optimizer_value_lp_bic_6starts_20261113/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png" 1794562826.08241 387538 3493bdcfc18cfdd77b835b4a6ad7fc7d ""
   "../../Results/campaigns/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/pcl_eis_bank1_20251016-084621_batt_1/Results/Plots/Nyquists/eis_bank1_20251016-084621_batt_1_no_G_relaxed_5_best_5_refined.png" 1794486687.80249 208689 25e561f1b29493a28f244e7361127fbd ""
   "../../Results/campaigns/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png" 1794486830.49235 516311 b089658c262e0cbc7fc5d713f1bfb382 ""
@@ -15,7 +15,7 @@
   "../../Results/campaigns/unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p01/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png" 1794386007.46337 452365 ff425688812f180a436e052b4b5ec6f0 ""
   "../../Results/campaigns/unified_no_G_relaxed_5_elements_unscaled/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/refined_scaled_lp_bic.png" 1794576738.43406 392370 63e030e27ca90488d0d70e31d55e0378 ""
   "/etc/texmf/web2c/texmf.cnf" 1793282983.1144 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/mitek/Work/Equation-Discovery-for-FODE/Reports/report/report.tex" 1795184490.17553 41831 a97c9f987ff7807cba6ec68aae366735 ""
+  "/home/mitek/Work/Equation-Discovery-for-FODE/Reports/report/report.tex" 1796137509.32883 46848 6245f322156a2df7e07e292a7405f2d6 ""
   "/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_006/Results/Plots/Nyquists/Fits of simulated battery data.png" 1794476899.82129 424429 9343275202d00ae9c341fa431b38078f ""
   "/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_007/Results/Plots/Nyquists/Fits of simulated SOFC data.png" 1794832477.62661 533529 9b8207379b0887ecf6d4604ef49ff9b9 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -232,6 +232,7 @@
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmcsc10.tfm" 1254269338 11276 116dd5bea6621ce4a1999f96d876084c ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr10.tfm" 1254269338 12056 7e13df7fe4cbce21b072ba7c4f4deb6e ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr12.tfm" 1254269338 12092 7b1546e2d096cfd5dcbd4049b0b1ec2e ""
+  "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr17.tfm" 1254269338 12156 ca1ae6a3c8564e89597f1f993fba1608 ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr6.tfm" 1254269338 12048 c1068d0f4772be9b0ec447692e1d6d82 ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr8.tfm" 1254269338 12064 a35db870f0b76c338d749c56dc030ef5 ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr9.tfm" 1254269338 12084 b7f5e4c003de6f57f07c7e9fee73a37c ""
@@ -242,6 +243,7 @@
   "/usr/share/texmf/fonts/tfm/public/lm/lmbsy7.tfm" 1148093231 1304 535e0954c1961c817723e44bc6a9662c ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmex10.tfm" 1148093231 992 ce925c9346c7613270a79afbee98c070 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm" 1148093231 1528 6d36b2385e0ca062a654de6ac59cb34f ""
+  "/usr/share/texmf/fonts/tfm/public/lm/lmmi12.tfm" 1148093231 1524 753b192b18f2991794f9d41a8228510b ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi6.tfm" 1148093231 1512 94a3fd88c6f27dbd9ecb46987e297a4e ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi8.tfm" 1148093231 1520 a3fe5596932db2db2cbda300920dd4e9 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmib10.tfm" 1148093231 1524 94d8ba2701edc3d8c3337e16e222f220 ""
@@ -250,9 +252,11 @@
   "/usr/share/texmf/fonts/tfm/public/lm/lmsy6.tfm" 1148093231 1300 b0605d44c16c22d99dc001808e4f24ea ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmsy8.tfm" 1148093231 1304 cdc9a17df9ef0d2dc320eff37bbab1c4 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmbx10.tfm" 1254269338 11880 35fcf136a2198418dfc53c83e9e2a07f ""
+  "/usr/share/texmf/fonts/tfm/public/lm/rm-lmbx12.tfm" 1254269338 11880 ea60d06924270684e6f852f3141c992b ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmbx6.tfm" 1254269338 11852 eda7061aa4cc8552ba736dae866e4460 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmbx8.tfm" 1254269338 11868 731e03b24d399279cf9609d002110394 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr10.tfm" 1254269338 11868 4f81e9b6033c032bdaf9884f4d7ef412 ""
+  "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr12.tfm" 1254269338 11888 6841b91e46b65cf41a49b160e6e74130 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr6.tfm" 1254269338 11836 e3b6ce3e601aec94f64a536e7f4224d5 ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr8.tfm" 1254269338 11864 309fd7f43e4a0ba39f6f7644d76e8edf ""
   "/usr/share/texmf/fonts/tfm/public/lm/rm-lmri10.tfm" 1254269338 16968 1b588d0f410bd67a83eaecf8c64b2a43 ""
@@ -268,6 +272,7 @@
   "/usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb" 1254269338 30635 833ec815d446ec453a4913fc26d24cbc ""
   "/usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb" 1254269338 30962 099bdeb826f0ac8e2d3f42a496d47e5f ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr10.pfb" 1255129361 119235 f35b44530a1d90eb90fe15d9cba67ea0 ""
+  "/usr/share/texmf/fonts/type1/public/lm/lmr12.pfb" 1255129361 113634 f99c44d58bae0863375faf0e1d74d612 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr6.pfb" 1255129361 123394 d390152bb30feeb496aaaa93299ee9ba ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr8.pfb" 1255129361 122174 a7a08406857c9530a0320a2517f60370 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr9.pfb" 1255129361 121065 50bbfa703ce7e11638752ef5a6d120c7 ""
@@ -286,11 +291,11 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1793282999 165211 6b08d096f3d0fe5ff6b266061a2b45e0 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1793283026 2265762 8a99365332350f84a42eb10a0c5a364d ""
-  "report.aux" 1795184492.08962 12506 0796bd520ef9492b1ab282d615c7e369 "pdflatex"
-  "report.bbl" 1795182323.13598 40578 3678b2349a3a8c351f099725025ddffe "biber report"
-  "report.out" 1795184492.09094 3496 7893f089567d2e32333b5d48913f313a "pdflatex"
-  "report.run.xml" 1795184492.09492 2360 15e519fbd8c5620b53dc38bef756a42e "pdflatex"
-  "report.tex" 1795184490.17553 41831 a97c9f987ff7807cba6ec68aae366735 ""
+  "report.aux" 1796137545.58395 14000 6b473d0d6373502bf9c5caa5da17404d "pdflatex"
+  "report.bbl" 1796137048.7077 42367 7550c8364f6e087df13555643f63048a "biber report"
+  "report.out" 1796137545.58895 3483 f46b86e46a562ac166d61dd4ca56c5e4 "pdflatex"
+  "report.run.xml" 1796137545.59421 2360 15e519fbd8c5620b53dc38bef756a42e "pdflatex"
+  "report.tex" 1796137509.32883 46848 6245f322156a2df7e07e292a7405f2d6 ""
   (generated)
   "report.aux"
   "report.bcf"

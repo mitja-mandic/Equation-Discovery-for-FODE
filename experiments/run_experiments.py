@@ -11,13 +11,16 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fitting_parameters.train_refactored import (
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
+from fitting_parameters.train_refactored import (  # noqa: E402
     COMBINATORIAL_ARRANGEMENT_WEIGHT,
     COMBINATORIAL_ELEMENT_WEIGHT,
 )
 
 
-PROJECT_DIR = Path(__file__).resolve().parents[1]
 PLAN_PATH = PROJECT_DIR / "experiments" / "local_plan.csv"
 SETTINGS_PATH = PROJECT_DIR / "experiments" / "settings.json"
 CAMPAIGNS_DIR = PROJECT_DIR / "Results" / "campaigns"

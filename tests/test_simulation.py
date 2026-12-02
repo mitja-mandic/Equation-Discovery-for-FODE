@@ -32,11 +32,16 @@ class SimulationTests(unittest.TestCase):
         np.testing.assert_allclose(np.diff(np.log10(frequency)), 1 / 30)
 
     def test_noise_is_reproducible_and_has_requested_scale(self):
-        options = dict(repeats=100000, relative_noise=0.03, absolute_noise_ohm=0.08)
+        options = dict(repeats=100000, relative_noise=0.05)
         first = simulate(Resistor(), {"R": 2}, np.array([1.0]), seed=12, **options)
         second = simulate(Resistor(), {"R": 2}, np.array([1.0]), seed=12, **options)
         np.testing.assert_array_equal(first.measurements, second.measurements)
         np.testing.assert_allclose(first.noise_std_ohm, 0.1)
+        self.assertNotIn("absolute_noise_ohm", first.metadata)
+        self.assertEqual(
+            first.metadata["noise_model"],
+            "independent Gaussian real/imag; sigma=relative*abs(Z_clean)",
+        )
         noise = first.measurements[0] - 2
         self.assertAlmostEqual(noise.real.std(), 0.1, delta=0.001)
         self.assertAlmostEqual(noise.imag.std(), 0.1, delta=0.001)
@@ -72,7 +77,7 @@ class SimulationTests(unittest.TestCase):
         for frequency in ([], [0], [-1], [np.inf], [[1]]):
             with self.subTest(frequency=frequency), self.assertRaises(ValueError):
                 simulate(Resistor(), {"R": 1}, frequency)
-        for options in ({"repeats": 0}, {"relative_noise": -1}, {"absolute_noise_ohm": np.nan}):
+        for options in ({"repeats": 0}, {"relative_noise": -1}, {"relative_noise": np.nan}):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 simulate(Resistor(), {"R": 1}, np.array([1.0]), **options)
         with self.assertRaises(ValueError):

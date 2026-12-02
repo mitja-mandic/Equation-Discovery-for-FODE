@@ -34,7 +34,7 @@ parameter choice. Frequency is converted internally from Hz to rad/s.
 
 Set `ADD_NOISE = False` for exact data. When enabled, independent Gaussian noise
 is added to the real and imaginary parts of every repeat, each with standard
-deviation `hypot(RELATIVE_NOISE * abs(Z_clean), ABSOLUTE_NOISE_OHM)`.
+deviation `RELATIVE_NOISE * abs(Z_clean)`.
 `RELATIVE_NOISE = 0.01` means 1% per component per measurement. With multiple
 repeats the fitter's median will be less noisy. `RANDOM_SEED` makes runs repeatable;
 set it to `None` for new noise each run. This is synthetic frequency-domain EIS,
@@ -44,8 +44,8 @@ Output defaults to `generated/simulated_spectrum.npz` and a matching PNG with
 Nyquist and Bode plots. Existing datasets and matching plots are preserved:
 subsequent runs use `simulated_spectrum_001.npz`, `_002.npz`, etc., with a
 matching PNG. The actual saved paths are printed after each run. Plot titles
-show the generating circuit, relative noise percentage, absolute noise floor,
-and number of repeats. `SHOW_PLOT` controls the interactive plot window,
+show the generating circuit, relative noise percentage, and number of repeats.
+`SHOW_PLOT` controls the interactive plot window,
 and `SAVE_PLOT` controls the PNG. A fixed seed and unchanged settings still
 produce identical data in the new files; use `RANDOM_SEED = None` for fresh noise.
 

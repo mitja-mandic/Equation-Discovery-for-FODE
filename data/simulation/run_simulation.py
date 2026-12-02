@@ -51,8 +51,7 @@ MAX_FREQUENCY_HZ = 1e4
 POINTS_PER_DECADE = 50  # logarithmic intervals per decade, plus both endpoints
 
 ADD_NOISE = True
-RELATIVE_NOISE = 0.15  # 5% of |Z|, standard deviation of EACH complex component
-ABSOLUTE_NOISE_OHM = 0  # optional independent noise floor, combined in quadrature
+RELATIVE_NOISE = 0.15  # 15% of |Z|, standard deviation of EACH complex component
 REPEATS = 20             # fitter takes the median over these measurements
 RANDOM_SEED = 42         # integer for reproducibility; None for a fresh draw
 
@@ -70,7 +69,6 @@ def main() -> None:
         frequency,
         repeats=REPEATS,
         relative_noise=RELATIVE_NOISE if ADD_NOISE else 0.0,
-        absolute_noise_ohm=ABSOLUTE_NOISE_OHM if ADD_NOISE else 0.0,
         seed=RANDOM_SEED,
     )
     path = save_spectrum(spectrum, OUTPUT_PATH)

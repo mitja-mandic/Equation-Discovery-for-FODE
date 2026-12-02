@@ -2,6 +2,8 @@
 
 import csv
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -155,6 +157,18 @@ class ExperimentCampaignTests(unittest.TestCase):
             ])
         self.assertEqual(result, 0)
         run.assert_called_once_with("overnight", self.plan_path, self.settings_path)
+
+    def test_script_entrypoint_imports_project_modules(self):
+        result = subprocess.run(
+            [sys.executable, str(Path(campaign.__file__).resolve()), "--help"],
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Prepare and run comparable", result.stdout)
 
 
 if __name__ == "__main__":

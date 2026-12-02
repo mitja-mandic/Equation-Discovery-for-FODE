@@ -68,6 +68,154 @@
       \verb 10.1002/9781119191766
       \endverb
     \endentry
+    \entry{VanHaeverbeke2022EquivalentCircuits}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5d3cfe22bd482125b086d94da083dcc4}{%
+           family={Van\bibnamedelima Haeverbeke},
+           familyi={V\bibinitperiod\bibinitdelim H\bibinitperiod},
+           given={Maxime},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9ca255bb7d4148777fac8166aaae2b53}{%
+           family={Stock},
+           familyi={S\bibinitperiod},
+           given={Michiel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0edf7e47d59a27e2c75c810bbcb93cd3}{%
+           family={De\bibnamedelima Baets},
+           familyi={D\bibinitperiod\bibinitdelim B\bibinitperiod},
+           given={Bernard},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{fullhash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{fullhashraw}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{bibnamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorbibnamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authornamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorfullhash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorfullhashraw}{0e4e6ad7625298f513a0c395338341d9}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Equivalent Electrical Circuits and Their Use Across Electrochemical Impedance Spectroscopy Application Domains}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{pages}{51363\bibrangedash 51379}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1109/ACCESS.2022.3174067
+      \endverb
+    \endentry
+    \entry{Zhang2023AutoEIS}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=97c060ba5c136e3a3a761aecb10ed70c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Runze},
+           giveni={R\bibinitperiod}}}%
+        {{hash=71255f83a700d3d837af4f199b6cb384}{%
+           family={Black},
+           familyi={B\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d551f49cdb77e4e1782c2ce127f38b6a}{%
+           family={Sur},
+           familyi={S\bibinitperiod},
+           given={Debashish},
+           giveni={D\bibinitperiod}}}%
+        {{hash=d3a26af53d7f8f02eaa5893b5d1684a5}{%
+           family={Karimi},
+           familyi={K\bibinitperiod},
+           given={Parisa},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b82f3e7d87581ec87770cf90927a429d}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Kangming},
+           giveni={K\bibinitperiod}}}%
+        {{hash=c183521f98b1d555e6817206b59fb332}{%
+           family={DeCost},
+           familyi={D\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod}}}%
+        {{hash=c4f1840390911c0a87d947ea9b4a6cc3}{%
+           family={Scully},
+           familyi={S\bibinitperiod},
+           given={John\bibnamedelima R.},
+           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=405658f4f45c09fd0e7f0983b593c35c}{%
+           family={Hattrick-Simpers},
+           familyi={H\bibinithyphendelim S\bibinitperiod},
+           given={Jason},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{4d992c2388b96b51d4bf042a5f845068}
+      \strng{fullhash}{db0ccc7f854368bcc9c517a8cf836b3b}
+      \strng{fullhashraw}{db0ccc7f854368bcc9c517a8cf836b3b}
+      \strng{bibnamehash}{4d992c2388b96b51d4bf042a5f845068}
+      \strng{authorbibnamehash}{4d992c2388b96b51d4bf042a5f845068}
+      \strng{authornamehash}{4d992c2388b96b51d4bf042a5f845068}
+      \strng{authorfullhash}{db0ccc7f854368bcc9c517a8cf836b3b}
+      \strng{authorfullhashraw}{db0ccc7f854368bcc9c517a8cf836b3b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{086502}
+      \field{journaltitle}{Journal of The Electrochemical Society}
+      \field{number}{8}
+      \field{title}{Editors' Choice---{AutoEIS}: Automated {Bayesian} Model Selection and Analysis for Electrochemical Impedance Spectroscopy}
+      \field{volume}{170}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1149/1945-7111/aceab2
+      \endverb
+    \endentry
+    \entry{VanHaeverbeke2021CircuitIdentification}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5d3cfe22bd482125b086d94da083dcc4}{%
+           family={Van\bibnamedelima Haeverbeke},
+           familyi={V\bibinitperiod\bibinitdelim H\bibinitperiod},
+           given={Maxime},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9ca255bb7d4148777fac8166aaae2b53}{%
+           family={Stock},
+           familyi={S\bibinitperiod},
+           given={Michiel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0edf7e47d59a27e2c75c810bbcb93cd3}{%
+           family={De\bibnamedelima Baets},
+           familyi={D\bibinitperiod\bibinitdelim B\bibinitperiod},
+           given={Bernard},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{fullhash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{fullhashraw}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{bibnamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorbibnamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authornamehash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorfullhash}{0e4e6ad7625298f513a0c395338341d9}
+      \strng{authorfullhashraw}{0e4e6ad7625298f513a0c395338341d9}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{2514612}
+      \field{journaltitle}{IEEE Transactions on Instrumentation and Measurement}
+      \field{title}{Practical Equivalent Electrical Circuit Identification for Electrochemical Impedance Spectroscopy Analysis With Gene Expression Programming}
+      \field{volume}{70}
+      \field{year}{2021}
+      \field{pages}{1\bibrangedash 12}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1109/TIM.2021.3113116
+      \endverb
+    \endentry
     \entry{2020SciPy-NMeth}{article}{}{}
       \name{author}{35}{}{%
         {{hash=18703a2bb6a62484483c193a212da2f8}{%
@@ -252,8 +400,8 @@
       \strng{authornamehash}{f252038edd7f112d75da3bf0c1edecbc}
       \strng{authorfullhash}{371a3f5cdbab4f8c68cab2e17d157950}
       \strng{authorfullhashraw}{371a3f5cdbab4f8c68cab2e17d157950}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nature Methods}
@@ -317,8 +465,8 @@
       \strng{authornamehash}{6cf347986493953b21ac0060ed84e096}
       \strng{authorfullhash}{a4972b8a7198559b102c892ee92f799a}
       \strng{authorfullhashraw}{a4972b8a7198559b102c892ee92f799a}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Energy Storage}
@@ -351,8 +499,8 @@
       \strng{authornamehash}{6f669be4f28c52d13e4d103540fb1310}
       \strng{authorfullhash}{6f669be4f28c52d13e4d103540fb1310}
       \strng{authorfullhashraw}{6f669be4f28c52d13e4d103540fb1310}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Measurement}
@@ -388,8 +536,8 @@
       \strng{authornamehash}{d036799c3164179503f73c1159663b4f}
       \strng{authorfullhash}{d036799c3164179503f73c1159663b4f}
       \strng{authorfullhashraw}{d036799c3164179503f73c1159663b4f}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Electrochimica Acta}
@@ -401,72 +549,6 @@
       \range{pages}{16}
       \verb{doi}
       \verb 10.1016/j.electacta.2015.03.123
-      \endverb
-    \endentry
-    \entry{Zhang2023AutoEIS}{article}{}{}
-      \name{author}{8}{}{%
-        {{hash=97c060ba5c136e3a3a761aecb10ed70c}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Runze},
-           giveni={R\bibinitperiod}}}%
-        {{hash=71255f83a700d3d837af4f199b6cb384}{%
-           family={Black},
-           familyi={B\bibinitperiod},
-           given={Robert},
-           giveni={R\bibinitperiod}}}%
-        {{hash=d551f49cdb77e4e1782c2ce127f38b6a}{%
-           family={Sur},
-           familyi={S\bibinitperiod},
-           given={Debashish},
-           giveni={D\bibinitperiod}}}%
-        {{hash=d3a26af53d7f8f02eaa5893b5d1684a5}{%
-           family={Karimi},
-           familyi={K\bibinitperiod},
-           given={Parisa},
-           giveni={P\bibinitperiod}}}%
-        {{hash=b82f3e7d87581ec87770cf90927a429d}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Kangming},
-           giveni={K\bibinitperiod}}}%
-        {{hash=c183521f98b1d555e6817206b59fb332}{%
-           family={DeCost},
-           familyi={D\bibinitperiod},
-           given={Brian},
-           giveni={B\bibinitperiod}}}%
-        {{hash=c4f1840390911c0a87d947ea9b4a6cc3}{%
-           family={Scully},
-           familyi={S\bibinitperiod},
-           given={John\bibnamedelima R.},
-           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
-        {{hash=405658f4f45c09fd0e7f0983b593c35c}{%
-           family={Hattrick-Simpers},
-           familyi={H\bibinithyphendelim S\bibinitperiod},
-           given={Jason},
-           giveni={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{4d992c2388b96b51d4bf042a5f845068}
-      \strng{fullhash}{db0ccc7f854368bcc9c517a8cf836b3b}
-      \strng{fullhashraw}{db0ccc7f854368bcc9c517a8cf836b3b}
-      \strng{bibnamehash}{4d992c2388b96b51d4bf042a5f845068}
-      \strng{authorbibnamehash}{4d992c2388b96b51d4bf042a5f845068}
-      \strng{authornamehash}{4d992c2388b96b51d4bf042a5f845068}
-      \strng{authorfullhash}{db0ccc7f854368bcc9c517a8cf836b3b}
-      \strng{authorfullhashraw}{db0ccc7f854368bcc9c517a8cf836b3b}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eid}{086502}
-      \field{journaltitle}{Journal of The Electrochemical Society}
-      \field{number}{8}
-      \field{title}{Editors' Choice---{AutoEIS}: Automated {Bayesian} Model Selection and Analysis for Electrochemical Impedance Spectroscopy}
-      \field{volume}{170}
-      \field{year}{2023}
-      \true{nocite}
-      \verb{doi}
-      \verb 10.1149/1945-7111/aceab2
       \endverb
     \endentry
     \entry{Boskoski2017FastEIS}{book}{}{}
@@ -502,8 +584,8 @@
       \strng{authorfullhash}{6cae100f160af5d2b33bd8f6d1f85091}
       \strng{authorfullhashraw}{6cae100f160af5d2b33bd8f6d1f85091}
       \field{extraname}{1}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{isbn}{978-3-319-53389-6}
@@ -551,8 +633,8 @@
       \strng{authornamehash}{1e92725b44d68bdf4aefd3a88192a4d7}
       \strng{authorfullhash}{d8e60e919f742051a4c2701d42f41104}
       \strng{authorfullhashraw}{d8e60e919f742051a4c2701d42f41104}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eid}{127}
@@ -761,48 +843,6 @@
       \verb 10.1109/4235.942529
       \endverb
     \endentry
-    \entry{VanHaeverbeke2021CircuitIdentification}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=5d3cfe22bd482125b086d94da083dcc4}{%
-           family={Van\bibnamedelima Haeverbeke},
-           familyi={V\bibinitperiod\bibinitdelim H\bibinitperiod},
-           given={Maxime},
-           giveni={M\bibinitperiod}}}%
-        {{hash=9ca255bb7d4148777fac8166aaae2b53}{%
-           family={Stock},
-           familyi={S\bibinitperiod},
-           given={Michiel},
-           giveni={M\bibinitperiod}}}%
-        {{hash=0edf7e47d59a27e2c75c810bbcb93cd3}{%
-           family={De\bibnamedelima Baets},
-           familyi={D\bibinitperiod\bibinitdelim B\bibinitperiod},
-           given={Bernard},
-           giveni={B\bibinitperiod}}}%
-      }
-      \strng{namehash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{fullhash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{fullhashraw}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{bibnamehash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{authorbibnamehash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{authornamehash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{authorfullhash}{0e4e6ad7625298f513a0c395338341d9}
-      \strng{authorfullhashraw}{0e4e6ad7625298f513a0c395338341d9}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eid}{2514612}
-      \field{journaltitle}{IEEE Transactions on Instrumentation and Measurement}
-      \field{title}{Practical Equivalent Electrical Circuit Identification for Electrochemical Impedance Spectroscopy Analysis With Gene Expression Programming}
-      \field{volume}{70}
-      \field{year}{2021}
-      \true{nocite}
-      \field{pages}{1\bibrangedash 12}
-      \range{pages}{12}
-      \verb{doi}
-      \verb 10.1109/TIM.2021.3113116
-      \endverb
-    \endentry
     \entry{Boskoski2024VariationalBayesian}{article}{}{}
       \name{author}{4}{}{%
         {{hash=78af62b8be14bbee8ff178a7bd01a9b6}{%
@@ -835,8 +875,8 @@
       \strng{authorfullhash}{8256230b9adbd62f3e0eb40e9d652f67}
       \strng{authorfullhashraw}{8256230b9adbd62f3e0eb40e9d652f67}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eid}{235359}
@@ -895,8 +935,8 @@
       \strng{authornamehash}{227c2d670ad65ff6d1a9a834ff5aeb40}
       \strng{authorfullhash}{3264bfdb597de829593971056f6f9104}
       \strng{authorfullhashraw}{3264bfdb597de829593971056f6f9104}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eid}{1859}
@@ -936,8 +976,8 @@
       \strng{authornamehash}{ec75eae332632dfe6047b08733eb805f}
       \strng{authorfullhash}{ec75eae332632dfe6047b08733eb805f}
       \strng{authorfullhashraw}{ec75eae332632dfe6047b08733eb805f}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{RSC Advances}
@@ -984,8 +1024,8 @@
       \strng{authorfullhash}{6cae100f160af5d2b33bd8f6d1f85091}
       \strng{authorfullhashraw}{6cae100f160af5d2b33bd8f6d1f85091}
       \field{extraname}{2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Fast Electrochemical Impedance Spectroscopy: As a Statistical Condition Monitoring Tool}
