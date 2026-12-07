@@ -2380,9 +2380,13 @@
     <bcf:citekey order="2" intorder="1">VanHaeverbeke2022EquivalentCircuits</bcf:citekey>
     <bcf:citekey order="3" intorder="1">VanHaeverbeke2022EquivalentCircuits</bcf:citekey>
     <bcf:citekey order="4" intorder="1">Zhang2023AutoEIS</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">VanHaeverbeke2021CircuitIdentification</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">2020SciPy-NMeth</bcf:citekey>
-    <bcf:citekey order="7" intorder="1" nocite="1">*</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">2020SciPy-NMeth</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">Nusev2021SOFCConditionMonitoring</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">Santoni2024EquivalentCircuit</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">VanHaeverbeke2021CircuitIdentification</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">Nusev2021SOFCConditionMonitoring</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">VanHaeverbeke2022EquivalentCircuits</bcf:citekey>
+    <bcf:citekey order="10" intorder="2">Nusev2021SOFCConditionMonitoring</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
@@ -2394,14 +2398,4 @@
     </bcf:sort>
   </bcf:sortingtemplate>
   <!-- DATALISTS -->
-  <bcf:datalist section="0"
-                name="none/global//global/global/global"
-                type="entry"
-                sortingtemplatename="none"
-                sortingnamekeytemplatename="global"
-                labelprefix=""
-                uniquenametemplatename="global"
-                labelalphanametemplatename="global"
-                namehashtemplatename="global">
-  </bcf:datalist>
 </bcf:controlfile>

@@ -1,0 +1,2 @@
+dataset_id,format,path,channel,enabled,notes
+simple_alpha085_relnoise_0p15,simulated,data/simulation/generated/simple_alpha085_20261204/simulated_simple_alpha085_relnoise_0p15.npz,,1,Missing 15 percent fit from the original six-element combinatorial campaign

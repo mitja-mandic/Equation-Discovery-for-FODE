@@ -1,0 +1,5 @@
+dataset_id,format,path,channel,enabled,notes
+simple_alpha085_relnoise_0p00,simulated,data/simulation/generated/simple_alpha085_20261204/simulated_simple_alpha085_relnoise_0p00.npz,,1,Simple circuit alpha1=0.85; clean
+simple_alpha085_relnoise_0p05,simulated,data/simulation/generated/simple_alpha085_20261204/simulated_simple_alpha085_relnoise_0p05.npz,,1,Simple circuit alpha1=0.85; 5 percent relative noise
+simple_alpha085_relnoise_0p10,simulated,data/simulation/generated/simple_alpha085_20261204/simulated_simple_alpha085_relnoise_0p10.npz,,1,Simple circuit alpha1=0.85; 10 percent relative noise
+simple_alpha085_relnoise_0p15,simulated,data/simulation/generated/simple_alpha085_20261204/simulated_simple_alpha085_relnoise_0p15.npz,,1,Simple circuit alpha1=0.85; 15 percent relative noise

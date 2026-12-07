@@ -138,8 +138,8 @@
     linkcolor=blue!50!black,
     citecolor=green!40!black,
     urlcolor=blue!60!black,
-    pdftitle={Fractional-Order za SOFCs},
-    pdfauthor={Your Name}
+    pdftitle={EIS circuit discovery},
+    pdfauthor={Mitja Mandić}
 }
 \usepackage[nameinlink,capitalise,noabbrev]{cleveref}
 
@@ -147,7 +147,8 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{FODE equation discovery}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{Equivalent Circuit Discovery}
 \fancyhead[R]{\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
@@ -172,10 +173,21 @@
 
 \begin{document}
 
-\maketitle
+\begin{titlepage}
+    \clearpage
+    \maketitle
+    \thispagestyle{empty}
+\end{titlepage}
+\clearpage
+%\setcounter{page}{0}
+%\pagenumbering{roman}
+\setcounter{page}{0}
+\pagenumbering{roman}
+\tableofcontents
 \clearpage
 \section{Introduction}
-
+\setcounter{page}{0}
+\pagenumbering{arabic}
 In the following paper we are interested in fitting equivalent circuits to electrical impedance spectroscopy data in frequency domain with the help of formal grammars. We believe this
 to be interesting, as it provides a straightforward way to exhaustively search the space of possible circuits up to a certain complexity. This offers flexibility not only
 in the sense of fitting parameters, but also when it comes to building the underlying circuit.
@@ -225,7 +237,7 @@ in the device that produced the data.
 \section{Methodology}
 
 In the following sections we present the steps taken to obtain candidate impedance equations. We first need to limit the possible choices, which we do via a
-grammar and selection of ECM elements (Sections \ref{ecm-selection} and \ref{grammars}). Afterwards, in Section \ref{par-fitting} we describe
+grammar and selection of ECM elements (Sections \ref{ecm-selection} and \ref{grammars}). Afterwards, in Section \ref{numalg} we describe
 the numerical procedure used to estimate parameter values of the circuits and finally, we present the model selection techniques used in Section \ref{model-selection}.
 
 
@@ -390,51 +402,120 @@ Function \texttt{Normalize} merges collapsible elements, namely resistors and in
 
 
 
-\subsection{Parameter fitting}\label{par-fitting}
-As described above, frequency domain impedance equations are directly generated from the circuits by simply summing up elements
-impedance formulas when they are connected in series, and summing up their reciprocal values when they are connected in parallel circuits.
+%\subsection{Parameter fitting}\label{par-fitting}
+%As described above, frequency domain impedance equations are directly generated from the circuits by simply summing up elements
+%impedance formulas when they are connected in series, and summing up their reciprocal values when they are connected in parallel circuits.
+%
+%Before we start the fitting procedure, we need to decide how complex circuits (i.e. how many elements they contain) are we fitting. Number of
+%candidates increases rapidly, which needs to be taken into account: there are 92 4 element circuits, 601 5 element circuits and several thousand 6 element
+%circuits. In the following work we focus on circuits up to 5 elements, as we deem they strike a balance between modest computation time and sufficient
+%accuracy.
+%
+%Search for optimal parameter values can be split in two parts. In the first part we test all candidates, then select the best performing ones and 
+%continue optimizing the result.
 
-Before we start the fitting procedure, we need to decide how complex circuits (i.e. how many elements they contain) are we fitting. Number of
-candidates increases rapidly, which needs to be taken into account: there are 92 4 element circuits, 601 5 element circuits and several thousand 6 element
-circuits. In the following work we focus on circuits up to 5 elements, as we deem they strike a balance between modest computation time and sufficient
-accuracy.
+%The parameter estimations were obtained via two-stage optimization procedure.
+%We tested all candidate circuits in the first stage until they either stopped improving or
+%they were evaluated 100 times. For the second stage we kept those, that were within 20\%
+%of best performing one according optimizer cost function value at stopping point. We continue evaluating these circuits until they they reach a plateau and
+%perform final sorting via a measure, that takes model complexity into account.
 
-Search for optimal parameter values can be split in two parts. In the first part we test all candidates, then select the best performing ones and 
-continue optimizing the result.
 %We run the optimization algorithm (more on that in a later section)
 %up to a certain threshold, and for the circuits within a certain cutoff margin we re-run the optimization algorithm with 
 %stricter thresholds to obtain results as close to full convergence as possible. 
 
+\subsection{Numerical algorithm}\label{numalg}
 
-\subsubsection{Initial value selection}
+We fit parameters using a robust version of least squares algorithms implemented in library SciPy 
+\cite{2020SciPy-NMeth} using the \texttt{soft\_l1} loss function in Equation \ref{soft_l1}.
+
+\begin{equation}\label{soft_l1}
+    F(\boldsymbol{x})
+    = \frac{C^2}{2}
+      \sum_{i=1}^{m}
+      \rho\left(\frac{\widetilde r_i(\boldsymbol{x})^2}{C^2}\right),
+\end{equation}
+where $\widetilde r_i(\boldsymbol{x})$ denotes the scaled $i$-th residual and
+\begin{equation}
+    \rho(z) = 2\left(\sqrt{1+z}-1\right).
+\end{equation}
+
+Parameter $C$ is called \texttt{f-scale} and is user defined. Residuals that are smaller than $C$
+behave quadratically, as in standard least-squares formulation, but those that are larger only have an absolute effect
+on the cost function - parameter $C$ intuitively presents a cutoff between quadratic and L1 loss. Even when
+\texttt{f-scale} is chosen to be very close to zero, this loss function is preferred to absolute values of L1, since
+it retains smoothness and differentiability everywhere.
+
+We compare this method to standard least-squares estimation with loss function defined in Equation \eqref{linear},
+This procedure more was more commonly found in literature 
+(\cite{Nusev2021SOFCConditionMonitoring}), however our findings presented in Section \ref{numAlgoChoice} show that there are 
+major gains to be found when using a robustified approach.
+\begin{equation}\label{linear}
+    F(\boldsymbol{x})
+    = \sum_{i=1}^{m}
+      \frac{\widetilde r_i(\boldsymbol{x})^2}{2},
+\end{equation}
+
+Before starting the parameter estimation procedure we determine the evaluation budget for the candidate circuit.
+We perform 6 preliminary fits for each candidate circuit: one with fixed starting values, and 5 with stratified random
+initial values, Section \ref{initialValuesSection}. Preliminary fits are limited to $10k$ evaluations with $k$ being number of parameters (some circuit elements may contain
+more parameters).
+We proceed with a refinement step, during which we refit all candidate circuits using starting values estimated in the
+preliminary fit with lowest optimizer cost. Afterwards we proceed with model selection and ranking of best fitting circuits via
+procedures described in \ref{model-selection}.
+
+
+\subsection{Initial value selection}\label{initialValuesSection}
 
 We opted for a multi-start stratified approach. Each circuit gets fitted 6 times in the initial evaluation. First fit is using deterministic
-fixed values $p_{fixed}$:
+fixed values $p_{\mathrm{fixed}}$:
+%\begin{itemize}
+%    \item 0.8 for $\alpha$
+%    \item 0.05 for $R_s$
+%    \item 0.02 for other resistors $R$
+%    \item 1.0 for $Q$
+%    \item 0.01 for $\sigma$
+%    \item $10^{-6}$ for $L$
+%\end{itemize}
+\begin{table}[htbp]
+\centering
+\label{tab:initial-values}
+\begin{tabular}{lcc}
+    \toprule
+    Parameter & Fixed start $p_{\mathrm{fixed}}$ & Sampling range \\
+    \midrule
+    $R_s$    & $0.05$    & $[0.005,\,0.5]$ \\
+    $R$      & $0.02$    & $p_{\mathrm{fixed}}[10^{-5},\,10^{5}]$ \\
+    $Q$      & $1$       & $p_{\mathrm{fixed}}[10^{-5},\,10^{5}]$ \\
+    $\alpha$ & $0.8$     & $[0.3,\,0.98]$ \\
+    $\sigma$ & $0.01$    & $p_{\mathrm{fixed}}[10^{-5},\,10^{5}]$ \\
+    $L$      & $10^{-6}$ & $p_{\mathrm{fixed}}[10^{-5},\,10^{5}]$ \\
+    \bottomrule
+\end{tabular}
+\caption{Deterministic starting values and ranges for additional starts.}
+\label{initialValues}
+\end{table}
+Initial fixed starts were chosen as physically plausible values. Since the problem
+is nonlinear and as such may contain many local minima, we use stratified
+starting values spread over a wide range. Apart from $\alpha$, which is
+sampled on a linear scale, the remaining positive parameters are sampled on a 
+logarithmic scale to explore different orders of magnitude. Multi start procedures
+are used in a similar way also in \cite{Santoni2024EquivalentCircuit}.
 
-\begin{itemize}
-    \item 0.8 for $\alpha$
-    \item 0.05 for $R_s$
-    \item 0.02 for other resistors $R$
-    \item 1.0 for $Q$
-    \item 0.01 for $\sigma$
-    \item $10^{-6}$ for $L$
-\end{itemize}
 
-For the remaining 5 starts we selected the values as follows:
-\begin{itemize}
-    \item $\alpha$: Divide interval $[0.03,0.98]$ in 5 equal parts and sample from each of the subintervals
-    \item $R_s$: Divide interval $[0.05\cdot10^{-1},0.05\cdot10]=[0.005,0.5]$ into 5 parts and sample from subintervals
-    \item For the other parameters: Divide $[p_{fixed}\cdot10^{-2},p_{fixed}\cdot10^{2}]$ in 5 subintervals and sample from them
-\end{itemize}
+%For the remaining 5 starts we selected the values as follows:
+%\begin{itemize}
+%    \item $\alpha$: Divide interval $[0.3,0.98]$ in 5 equal parts and sample from each of the subintervals
+%    \item $R_s$: Divide interval $[0.05\cdot10^{-1},0.05\cdot10]=[0.005,0.5]$ into 5 parts and sample from subintervals
+%    \item For the other parameters: Divide $[p_{fixed}\cdot10^{-2},p_{fixed}\cdot10^{2}]$ in 5 subintervals and sample from them
+%\end{itemize}
 
-This way we get a decent spread of initial values. We chose a narrower band for $R_s$ as it is more directly constrained by the higher frequencies,
-and kept a broader band to allow for more uncertainty in initial values.
-
-\subsubsection{Normalising residuals}\label{normalisation}
+\subsection{Residual normalisation}\label{normalisation}
 
 Residual normalisation is a standard procedure in robust statistics where we expect a certain amount of noise in the data.
 To prevent large impedance measurements from dominating the result, as motivated by modulus-weighted EIS objectives in
-\cite{VanHaeverbeke2021CircuitIdentification}, we decided to normalise the residuals during the optimization algorithm.
+\cite{VanHaeverbeke2021CircuitIdentification} and a similar procedure in \cite{Nusev2021SOFCConditionMonitoring},
+we decided to normalise the residuals during the optimization algorithm.
 We tested two ways of normalising the residuals which we present below. 
 
 Let \(Z_i\) be the measured impedance at frequency \(f_i\), and let
@@ -479,6 +560,11 @@ of either real or imaginary part of the measured impedance. The measurements wer
 below using 0.1 of the measurement's median to prevent division with very small numbers.
     % Terminology note: EIS literature often calls this ``modulus weighting'';
     % consider renaming ``magnitude scaling'' in a later terminology pass.
+Using separate divisors for real and imaginary parts can play help prevent
+either of the two components from dominating the fit. However, we run the risk
+of artificially inflating the importance of an otherwise small component, and the
+mistakes we make when estimating a small value.
+
 Alternatively we define \texttt{magnitude} scaling:
 \begin{equation}\label{magScale}
     s_{i,\mathrm{Re}}^{\mathrm{magnitude}}
@@ -488,64 +574,10 @@ Alternatively we define \texttt{magnitude} scaling:
         0.1\,\operatorname{median}_{j:\,|Z_j|>0}|Z_j|
        \right).
 \end{equation}
-This approach 
+This approach can be found in literature in 
+\cite{VanHaeverbeke2022EquivalentCircuits, Nusev2021SOFCConditionMonitoring}
+and uses a single divisor for the real and imaginary part. 
 
-
-
-
-
-\subsubsection{Numerical algorithm}\label{numalg}
-
-We fit parameters using several versions of least squares algorithms implemented in library SciPy \cite{2020SciPy-NMeth}. We test
-the non-robust version which uses the ``linear'' loss function (standard least squares formulation),
-and a version of the algorithm with the \texttt{soft\_l1} loss function in Equation \ref{soft_l1},
-
-%In order to improve results of the algorithm we tried to improve robustness of SciPy's \texttt{least\_squares} algorithm. 
-%For the initial optimization run we use:
-%
-%\begin{table}[]
-%\centering
-%\begin{tabular}{l|l}
-%Parameter & value \\ \hline
-%\texttt{x\_scale} & \texttt{jac} \\
-%\texttt{ftol} &  10{-6}\\
-%\texttt{xtol} &  10{-6}\\
-%\texttt{gtol} &  10{-6}\\
-%\texttt{f\_scale} &  0.001\\
-%\texttt{max\_nfev} &  100\\
-%\texttt{loss} &  \texttt{soft\_l1}\\
-%\texttt{method} & \texttt{trf}
-%\end{tabular}
-%\label{parsopt1}
-%\caption{Parameters for the SciPy.optimize least\_squares algorithm in the first optimization}
-%\end{table}
-
-%TRF method means we use the \textit{Trust region field} method of nonlinear least squares, and JAC scale is a specific 
-%way of calculating matrix column scales. Tolerance fields (f-,x-,g-) stop the iteration if function values, parameters or function's derivatives
-%move less than the threshold. Soft L1 loss with corresponding f-scale parameter means that instead of minimizing squared residuals, the optimizer
-%is instead minimizing the following objective function:
-
-
-\begin{equation}\label{soft_l1}
-    F(\boldsymbol{x})
-    = \frac{C^2}{2}
-      \sum_{i=1}^{m}
-      \rho\left(\frac{\widetilde r_i(\boldsymbol{x})^2}{C^2}\right),
-\end{equation}
-where $r_i(\boldsymbol{x})$ denotes the $i$th residual and
-\begin{equation}
-    \rho(z) = 2\left(\sqrt{1+z}-1\right).
-\end{equation}
-
-Parameter $C$ is called \texttt{f-scale} and is user defined. Residuals that are smaller than $C$
-behave quadratically, as in standard formulation, but those that are larger only have an absolute effect
-on the cost function - parameter $C$ intuitively presents a cutoff between quadratic and L1 loss.
-
-The parameter estimations were obtained via two-stage optimization procedure.
-We tested all candidate circuits in the first stage until they either stopped improving or
-they were evaluated 100 times. For the second stage we kept those, that were within 20\%
-of best performing one according optimizer cost function value at stopping point. We continue evaluating these circuits until they they reach a plateau and
-perform final sorting via a measure, that takes model complexity into account.
 
 
 \subsection{Model selection}\label{model-selection}
@@ -569,27 +601,44 @@ of parameters like in the \texttt{lp\_BIC} case.
 %To limit the influence of large raw residuals, we nevertheless replaced the 
 %squared-error term with an Lₚ-type error using p=0.
 
-Standard definition of BIC includes the MSE. Since we we normalise the residuals as
-we fit the parameters, we decided to consistently alter the error 
+%Standard definition of BIC includes the MSE. Since we we normalise the residuals as
+%we fit the parameters, we decided to consistently alter the error 
+%
+%use the \texttt{lp\_BIC}, where instead of raw 
+%we use weighted residuals to compute BIC.
 
-use the \texttt{lp\_BIC}, where instead of raw 
-we use weighted residuals to compute BIC.
-
-Let \(N\) be the number of measured frequencies and \(k\) the number of
-fitted circuit parameters. For each frequency \(i\), define
-
-The post-fit error score is
+BIC based approaches are a standard in any sort of model selection in statistical analysis.
+It aims to measure how well the estimated fit matches the data, while imposing a penalty on
+the number of model parameters. Standard definition of BIC is
 \[
-E_p=\frac{1}{N}\sum_{i=1}^{N}
-\left(
-|r_{i,\mathrm{Re}}|^p+|r_{i,\mathrm{Im}}|^p
-\right),
-\qquad p=0.5.
+    \text{BIC} = n\log(\text{MSE}) + k\log(n),
 \]
+where $k$ is the number of parameters and $n$ is the number of data points. MSE stands for mean
+squared error, and this is where our score starts to diverge.
+
+For the scaled LP-BIC score, the post-fit error of a candidate circuit
+$\mathcal{C}$ is
+\begin{equation}\label{lpBic}
+    E_p^{\mathrm{sc}}(\mathcal{C})=\frac{1}{N}\sum_{i=1}^{N}
+    \left(
+        |\tilde{r}_{i,\mathrm{Re}}|^p+|\tilde{r}_{i,\mathrm{Im}}|^p
+        \right).
+    \end{equation}
+Replacing $L_2$ norm with the more flexible $L_p$ allows for more robustness, as decreasing the
+exponent $p$ reduces the impact of large residuals on the final error estimation.
+We test four different values of $p\in\{0.25,0.5,1,2\}$ on simulated data and present
+the result in Section \ref{modelSelection:tuning}.
+
 We rank circuits using
 \[
-\mathrm{lp\_BIC}=2N\log(E_{0.5})+k\log(2N).
+\mathrm{scaled\_lp\_BIC}
+=2N\log\!\left(E_{p}^{\mathrm{sc}}\right)+k\log(2N),
 \]
+where $\widetilde r$ is the scaled residual defined above. The saved
+\texttt{lp\_bic} metric uses the same formula with unscaled residuals $r$;
+historical campaigns that selected by this raw metric retain that label.
+The comparisons below use scaled LP-BIC scores recomputed from the saved
+fully refitted candidates.
 
 \subsubsection{Combinatorial penalty}
 
@@ -598,41 +647,135 @@ the same number of fitted parameters but different numbers of possible element
 arrangements. The motivation behind this metric is that some circuit topologies
 are simpler than others even if they contain the same number of elements.
 
-To account for this additional structural flexibility, we define
-the scaled post-fit error of a candidate circuit \(\mathcal{C}\) as
+We define $e_{\mathcal{C}}$ as the number of elements in circuit $\mathcal{C}$ and
+$M_{\mathcal{C}}$ as the number of element arrangements. For example, in 
+Figure \ref{fig:arrangement-count-example} there are two circuits with equal element count
+but different topologies that result in different penalties.
 
-\begin{equation}\label{eq:scaled_lp_error}
-\widetilde E_{0.5}(\mathcal{C})
-=\frac{1}{N}\sum_{i=1}^{N}
-\left(
-\left|\widetilde r_{i,\mathrm{Re}}
-    (\widehat{\boldsymbol{\theta}}_{\mathcal{C}})\right|^{0.5}
-+
-\left|\widetilde r_{i,\mathrm{Im}}
-    (\widehat{\boldsymbol{\theta}}_{\mathcal{C}})\right|^{0.5}
-\right),
-\end{equation}
-where \(\widehat{\boldsymbol{\theta}}_{\mathcal{C}}\) denotes the fitted
-parameter vector for \(\mathcal{C}\). The combinatorial ranking score is
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}{0.40\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{}
+    to[R,l=$R_s$] (1.4,0)
+    to[L,l=$L$] (2.8,0)
+    to[generic,l=$\mathrm{CPE}$] (4.2,0)
+    to[generic,l=$W$] (5.6,0)
+    node[ocirc]{};
+\end{circuitikz}%
+}
+
+\smallskip
+$\mathcal C_1:\quad e_{\mathcal C_1}=4,\quad M_{\mathcal C_1}=1$
+\end{minipage}
+\hfill
+\begin{minipage}{0.40\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{circuitikz}
+  \draw (0,0) node[ocirc]{}
+    to[R,l=$R_s$] (1.4,0)
+    to[L,l=$L$] (2.8,0) -- (3.1,0);
+
+  \draw (3.1,0) -- (3.1,0.9)
+    to[generic,l=$\mathrm{CPE}$] (5.1,0.9)
+    -- (5.1,0);
+
+  \draw (3.1,0) -- (3.1,-0.9)
+    to[generic,l_=$W$] (5.1,-0.9)
+    -- (5.1,0) node[ocirc]{};
+\end{circuitikz}%
+}
+
+\smallskip
+$\mathcal C_2:\quad e_{\mathcal C_2}=4,\quad M_{\mathcal C_2}=3$
+\end{minipage}
+
+\caption{Circuits with the same element count but different numbers of
+distinct element arrangements. The generic symbols denote the CPE and
+Warburg impedance elements.}
+\label{fig:arrangement-count-example}
+\end{figure}
+
+In $\mathcal C_1$, exchanging the positions of $L$, CPE and $W$ does not
+produce a new circuit because all three are connected in series, so
+$M_{\mathcal C_1}=1$. In $\mathcal C_2$, each of the three element types
+can occupy the single series position, leaving the other two in parallel:
+\[
+\begin{aligned}
+&R_s\oplus L\oplus(\mathrm{CPE}\parallel W),\\
+&R_s\oplus\mathrm{CPE}\oplus(L\parallel W),\\
+&R_s\oplus W\oplus(L\parallel\mathrm{CPE}).
+\end{aligned}
+\]
+The order of the two parallel elements does not matter, so in this case
+$M_{\mathcal C_2}=3$.
+
+%\begin{align}
+%Z_{\mathcal C_1}(\omega)
+%&= Z_{R_s}+Z_L+Z_{\mathrm{CPE}}+Z_W,\\[0.5em]
+%Z_{\mathcal C_2}(\omega)
+%&= Z_{R_s}+Z_L+
+%\left(
+%\frac{1}{Z_{\mathrm{CPE}}}
+%+\frac{1}{Z_W}
+%\right)^{-1}.
+%\end{align}
+
+To account for this additional structural flexibility, we define
+the combinatorial score of the candidate circuit \(\mathcal{C}\), using the
+same error measure as in Equation \eqref{lpBic}, as
+%\begin{equation}\label{eq:scaled_lp_error}
+%E_{p}(\mathcal{C})
+%=\frac{1}{N}\sum_{i=1}^{N}
+%\left(
+%\left|\widetilde r_{i,\mathrm{Re}}
+%    (\widehat{\boldsymbol{\theta}}_{\mathcal{C}})\right|^{0.5}
+%+
+%\left|\widetilde r_{i,\mathrm{Im}}
+%    (\widehat{\boldsymbol{\theta}}_{\mathcal{C}})\right|^{0.5}
+%\right),
+%\end{equation}
+%where \(\widehat{\boldsymbol{\theta}}_{\mathcal{C}}\) denotes the fitted
+%parameter vector for \(\mathcal{C}\). The combinatorial ranking score is
 \begin{equation}\label{eq:combinatorial_score}
 S_{\mathrm{comb}}(\mathcal{C})
-=2N\log\!\left(\widetilde E_{0.5}(\mathcal{C})\right)
+=2N\log\!\left( E_{0.5}^{\mathrm{sc}}(\mathcal{C})\right)
 +\lambda_E e_{\mathcal{C}}
 +\lambda_A\log M_{\mathcal{C}},
 \end{equation}
 where \(e_{\mathcal{C}}\) is the total number of circuit elements,
 including \(R_s\), and \(M_{\mathcal{C}}\) is the number of distinct ways to
 place these element types in the normalised series--parallel
-topology of \(\mathcal{C}\). The series resistance remains fixed when
+topology of \(\mathcal{C}\). 
+The series resistance remains fixed when
 \(M_{\mathcal{C}}\) is counted. Permutations of identical elements and changes
 in the order of series or parallel children do not produce new arrangements,
 and assignments that simplify to a different topology are excluded.
 
 The weights \(\lambda_E\) and \(\lambda_A\) control the penalties for adding
 elements and for increasing the number of admissible arrangements,
-respectively. In the current implementation, \(\lambda_E=9\) and
-\(\lambda_A=0.5\). Circuits are ordered from the smallest to the largest value
+respectively. 
+%In the current implementation, \(\lambda_E=9\) and
+%\(\lambda_A=0.5\).
+Circuits are ordered from the smallest to the largest value
 of \(S_{\mathrm{comb}}\). 
+
+%\[
+%\begin{array}{c@{\qquad\qquad}c}
+%\underbrace{R_s\oplus L\oplus\mathrm{CPE}\oplus W}_{\mathcal C_1}
+%&
+%\underbrace{R_s\oplus L\oplus(\mathrm{CPE}\parallel W)}_{\mathcal C_2}
+%\\[0.6em]
+%e_{\mathcal C_1}=4,\quad M_{\mathcal C_1}=1
+%&
+%e_{\mathcal C_2}=4,\quad M_{\mathcal C_2}=3
+%\end{array}
+%\]
+
 
 %This is a custom ranking criterion and is not a BIC,
 %because its structural penalties are chosen independently of a likelihood
@@ -677,6 +820,7 @@ of \(S_{\mathrm{comb}}\).
 %\label{parsopt2}
 %\end{table}
 
+\clearpage
 
 \section{Results}
 
@@ -692,16 +836,16 @@ the method on the following four circuit topologies:
 
 \[
 \begin{aligned}
-\textnormal{Simple circuit}
+\textnormal{\textbf{Simple circuit}}
  &= R_s
     \seriesconn
     \left[
         R_1
         \parallel
         \CPEel{Q_2}{\alpha_2}
-    \right],
+    \right],\label{simpleCirc}
     \\[1.5ex]
-\textnormal{Permutable circuit}
+\textnormal{\textbf{Permutable circuit}}
  &= R_s
     \seriesconn
     \left[
@@ -709,7 +853,7 @@ the method on the following four circuit topologies:
         (R_2 \seriesconn W(\sigma_3))
     \right],
     \\[1.5ex]
-    \textnormal{SOFC circuit}
+    \textnormal{\textbf{SOFC circuit}}
     &= R_s
     \seriesconn
     \left[
@@ -725,7 +869,7 @@ the method on the following four circuit topologies:
     \right]
     ,
     \\[1.5ex]
-\textnormal{Battery circuit}
+\textnormal{\textbf{Battery circuit}}
     &= R_s
     \seriesconn
     \left[
@@ -737,6 +881,17 @@ the method on the following four circuit topologies:
     W(\sigma_3).
 \end{aligned}
 \]
+
+The generating parameter values, using the labels in the circuits above, are:
+\begin{description}
+    \item[Simple circuit:] $R_s=0.2$, $R_1=0.4$, $Q_2=0.2$, $\alpha_2=0.85$.
+    \item[Permutable circuit:] $R_s=0.2$, $Q_1=0.02$, $\alpha_1=0.85$,
+        $R_2=0.4$, $\sigma_3=0.12$.
+    \item[SOFC circuit:] $R_s=0.1$, $R_1=0.4$, $Q_2=0.02$,
+        $\alpha_2=0.85$, $R_3=0.8$, $Q_4=5$, $\alpha_4=0.7$.
+    \item[Battery circuit:] $R_s=0.1$, $R_1=0.4$, $Q_2=0.02$,
+        $\alpha_2=0.85$, $\sigma_3=0.5$.
+\end{description}
 
 The \texttt{Simple} circuit only has one arrangement and three elements and the \texttt{Permutable} one is similar to the simple one, except 
 there are several possible arrangements of the elements. This was added to investigate whether there are any benefits to using the combinatorial penalty
@@ -785,11 +940,7 @@ and
 \begin{equation}
 \sigma_i
 =
-\sqrt{
-    \left(\gamma\cdot\lvert Z_i^\star\rvert\right)^2
-},
-\qquad
-\gamma=0.15.
+\gamma\lvert Z_i^\star\rvert.
 \end{equation}
 
 %Here, i indexes the 351 frequencies and k=1,…,20 indexes repeated measurements. Importantly, σᵢ is the standard deviation of each real and imaginary component separately. Consequently,
@@ -807,73 +958,246 @@ Z_i^{\mathrm{fit}}
     \Im\!\left(Z_{ik}\right).
 \end{equation}
 
-Similar simulation settings can be found across literature, namely adding various levels of Gaussian noise to measurements. The 15\% noise level was chosen
-to test our method's recovery abilities under severe perturbations.
+The noise model above describes the spectra used in the clean-data and LP-BIC
+comparisons, with $\gamma\in\{0,0.05,0.10,0.15\}$ for all four circuits.
+At 15\% noise, the SOFC and Battery spectra are relative-noise-only versions
+of the originals: their additional absolute noise floor of $0.05\,\Omega$
+was removed. The Permutable spectrum already had no absolute noise floor.
+We replaced the original Simple circuit, whose CPE exponent was $0.5$, with
+the circuit above at exponent $0.85$ at every noise level. This removes the
+exact equivalence between its CPE and a W element. The earlier illustrative
+15\%-noise Battery and SOFC spectra shown later retain their $0.05\,\Omega$
+absolute noise floor and are separate from the LP-BIC comparison.
 
-\begin{figure}[htbp]
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_006/Results/Plots/Nyquists/Fits of simulated battery data.png}
-        \caption{Simulated battery data fit results}
-        \label{batterySim}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_007/Results/Plots/Nyquists/Fits of simulated SOFC data.png}
-        \caption{Simulated SOFC data fit results}
-        \label{sofcSim}
-    \end{subfigure}
-    \caption{Comparison of the two fits.}
-    \label{simData}
-\end{figure}
+\subsection{Hyperparameter tuning}\label{modelSelection:tuning}
+Below we take a thorough look at each hyperparameter or algorithm setting
+and aim to find the one behaving best on simulated data to then use on real data examples.
 
-In the Figure \ref{simData} we see that even with substantial noise, our grammar based method manages to recreate the Nyquist plots. Looking especially
-at Figure \ref{sofcSim} it becomes clear that several circuits are capable of recreating the data. The selected circuit exactly matches the simulating one 
-in the battery data case, which is not the case in the SOFC simulated data, where a completely different circuit structure matches the Nyquist plot. This already
-raises the question of identifiability.
+\subsubsection{Performance on clean data} 
 
+To assess numerical fitting independently of model selection, we inspect the
+fitted candidate with the generating topology in each zero-noise simulation.
+Additionally, we test whether removing the Warburg element from our grammar
+reduces the accuracy of the fitting in any way. For the latter case we 
+use the circuit in which each Warburg element is replaced by a CPE.
 
+For the grammar without W, we use the corresponding topology in which each W
+is replaced by a CPE. This is an exact spectral representation because
+$Z_W=\sigma(\mathrm{i}\omega)^{-1/2}$ and
+$Z_{\mathrm{CPE}}=[Q(\mathrm{i}\omega)^\alpha]^{-1}$ coincide when
+$Q=1/\sigma$ and $\alpha=1/2$. We compare fitted parameters with these
+reference values, taking into account that the order of the two Randle's circuits
+in the results from SOFC case may be ordered differently. The
+largest relative parameter error is
 \[
-\textnormal{Selected SOFC circuit}
-    = R_s
-    \seriesconn
-    \left[
-    \CPEel{Q_1}{\alpha_1}
-    \parallel
-    \left(
-        R_2
-        \seriesconn
-        \left(
-            R_3
-            \parallel
-            \CPEel{Q_4}{\alpha_4}
-        \right)
-    \right)
-    \right]
+    \max_j\frac{|\hat\theta_j-\theta_j^\star|}{|\theta_j^\star|};
+\] spectrum error is
+\[
+\mathrm{NRMSE}_{Z}
+=
+\sqrt{\frac{\sum_i |\hat Z_i-Z_i^\star|^2}
+{\sum_i |Z_i^\star|^2}},
 \]
+where $\theta^\star$ and $Z^\star$ represent the true parameters while $\hat\theta$
+and $\hat Z$ represent estimates.
 
-\begin{table}[htbp]
+\input{AuxMaterials/clean_data_performance.tex}
+\input{AuxMaterials/clean_data_no_w_performance.tex}
+
+On clean data, both grammars recover the generating parameters to numerical
+precision. For W-containing circuits, the W-free grammar recovers the
+corresponding CPE parameters.
+
+%\subsubsection{f-scale parameter tuning}
+
+\subsubsection{LP-BIC exponent tuning}
+We compare $p\in\{0.25,0.5,1,2\}$ in LP-BIC model selection using scaled
+residuals on all four simulated circuits at 5\%, 10\%, and 15\% relative
+noise.
+
+%works on noisy data but not on clean
+
+\begin{table}[H]
 \centering
-\caption{True and selected parameters for simulated battery spectrum}
-\label{tab:sim006-parameters}
-\begin{tabular}{@{}lrlr@{}}
-\toprule
-\textbf{True parameter} & \textbf{Value}
-& \textbf{Selected parameter} & \textbf{Estimate} \\
-\midrule
-$R_s$       & 0.100000 & $R_s$         & 0.098178 \\
-$R_1$       & 0.400000 & $R_1$         & 0.400238 \\
-$Q_2$       & 0.020000 & $Q_2$         & 0.020729 \\
-$\alpha_2$  & 0.850000 & $\alpha_2$    & 0.852767 \\
-$\sigma_3$    & 0.500000 & $\sigma_3$    & 0.497347 \\
-\bottomrule
+\small
+\begin{tabular}{c cc cc cc}
+\hline
+& \multicolumn{2}{c}{Correct topology}
+& \multicolumn{2}{c}{True circuit in top 5}
+& \multicolumn{2}{c}{W represented by CPE} \\
+$p$ & 5 elements & 6 elements
+    & 5 elements & 6 elements
+    & 5 elements & 6 elements \\
+\hline
+\multicolumn{7}{l}{5\% relative noise (4 cases)} \\
+0.25 & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+0.5  & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+1    & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+2    & 3/4 & 3/4 & 4/4 & 4/4 & 1/2 & 1/2 \\
+\hline
+\multicolumn{7}{l}{10\% relative noise (4 cases)} \\
+0.25 & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+0.5  & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+1    & 2/4 & 2/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+2    & 2/4 & 2/4 & 4/4 & 4/4 & 1/2 & 1/2 \\
+\hline
+\multicolumn{7}{l}{15\% relative noise (4 cases)} \\
+0.25 & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+0.5  & 3/4 & 3/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+1    & 2/4 & 2/4 & 4/4 & 4/4 & 2/2 & 2/2 \\
+2    & 2/4 & 2/4 & 4/4 & 4/4 & 1/2 & 1/2 \\
+\hline
 \end{tabular}
+\caption{LP-BIC selection using scaled residuals across four simulated
+circuits at 5\%, 10\%, and 15\% relative noise. 
+The first four result columns use grammars with W; the last two use
+grammars without W. Correct topology ignores parameter labels and interchange
+of series or parallel branches.}
+\label{tab:lp_bic_p_sweep}
 \end{table}
 
-In Table \ref{tab:sim006-parameters} we see that our method successfully found the correct model with parameter estimation that very closely
-matches the simulator values.
+%The revised Simple topology is selected at all three noise levels for every
+%tested $p$, grammar, and element limit. 
+The true topology is in the top five
+in all twelve noisy cases for every tested $p$ and both element limits.
+At 15\% noise, SOFC is the only incorrect winner for $p=0.25$ and $p=0.5$;
+the Permutable circuit also loses at $p=1$ and $p=2$. In all settings
+$p=0.25$ and $p=0.5$ perform equally well, while $p=1$ and $p=2$ do not match them in
+higher simulations with higher noise levels. Since $p=0.5$ and
+$p=0.25$ perform equally well, we prefer the larger exponent for numerical stability
+and continue with $p=0.5$ in the remaining experiments.
 
+%These comparisons use
+%one noise realization per circuit and level, so the counts do not establish
+%an optimal exponent independently of the chosen circuits and random seed.
+
+%\begin{table}[htbp]
+%\centering
+%\small
+%\begin{tabular}{lccc}
+%\toprule
+%Grammar & Max. elements & Scaled LP-BIC & Combinatorial score \\
+%\midrule
+%With W & 5 & 3/3 & 3/3 \\
+%With W & 6 & 3/3 & 3/3 \\
+%Without W & 5 & 3/3 & 3/3 \\
+%Without W & 6 & 3/3 & 3/3 \\
+%\bottomrule
+%\end{tabular}
+%\caption{Correct-topology selections for the revised Simple circuit at
+%5\%, 10\%, and 15\% relative noise. Both methods rank all fully refitted
+%candidates after an optimizer-value first round. The scaled LP-BIC selections
+%were recomputed from those saved candidates. The combinatorial score uses
+%element weight $9$ and arrangement weight $0.5$. These are three noise levels
+%of one topology with paired random draws, rather than independent circuits.}
+%\label{tab:simple_alpha085_noisy_selection}
+%\end{table}
+%At zero noise, the generating Simple topology fits and recovers its parameters
+%to numerical precision, as shown above, but it ranks fourth with a five-element
+%limit and tenth with a six-element limit under scaled LP-BIC and the saved
+%combinatorial score.
+%Those ranks reflect differences between fits at floating-point precision and
+%should not be interpreted as failure of the numerical fit.
+
+\subsubsection{Combinatorial penalty parameter tuning}
+
+Combinatorial penalty uses two tunable parameters in the definition: first one
+$\lambda_E$ determines the penalty we impose on number of elements appearing in the circuit,
+while the second $\lambda_A$ penalises the number of possible circuit arrangements, via which
+implicitly preferring circuit with a simpler layout.
+
+\input{AuxMaterials/combi_penalty_summary.tex}
+
+Overall there is not a single combination of $\lambda_E$ and $\lambda_A$
+that stands out for all four circuits paired with the three noise levels. 
+However, we can see that the combination of $\lambda_E=9$ and $\lambda_A=0.5$ 
+performs well on all four circuits, and we will use this combination in the 
+following experiments. Complete sweep of the parameters is presented in the Appendix
+(ADD TABLE TO APPENDIX).
+
+\subsubsection{Recap of the simulation study}
+
+On noise-free spectra, the generating circuits were fitted accurately; when
+Warburg elements were excluded, their equivalent CPE representations were
+also recovered. In the noisy experiments, the generating topology remained
+among the five highest-ranked candidates under LP-BIC, although it was not
+always ranked first. The tested exponents \(p=0.25\) and \(p=0.5\) performed
+similarly, so we use \(p=0.5\). For the real-data analysis, we fix 
+\(\lambda_E=9\) and \(\lambda_A=0.5\) 
+and examine both fit quality and the consistency of the selected circuit across spectra.
+
+%\subsubsection{Numerical method selection}\label{numAlgoChoice}
+
+%\subsection{Model Selection Performance}
+
+
+%\begin{figure}[htbp]
+%    \begin{subfigure}[t]{0.48\textwidth}
+%        \centering
+%        \includegraphics[width=\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/beta_not_10/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_006/Results/Plots/Nyquists/Fits of simulated battery data.png}
+%        \caption{Simulated battery data fit results}
+%        \label{batterySim}
+%    \end{subfigure}
+%    \hfill
+%    \begin{subfigure}[t]{0.48\textwidth}
+%        \centering
+%        \includegraphics[width=\linewidth]{/home/mitek/Work/Equation-Discovery-for-FODE/Results/campaigns/beta_not_10/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start/runs/simulated_simulated_spectrum_007/Results/Plots/Nyquists/Fits of simulated SOFC data.png}
+%        \caption{Simulated SOFC data fit results}
+%        \label{sofcSim}
+%    \end{subfigure}
+%    \caption{Comparison of the two fits.}
+%    \label{simData}
+%\end{figure}
+%
+%Figure \ref{simData} shows earlier single-start fits to the original 15\%-noise
+%Battery and SOFC spectra; these runs are separate from the full-refit comparisons
+%above. Even with substantial noise, the grammar-based method recreates the
+%Nyquist plots. Looking especially
+%at Figure \ref{sofcSim} it becomes clear that several circuits are capable of recreating the data. The selected circuit exactly matches the simulating one 
+%in the battery data case, which is not the case in the SOFC simulated data, where a completely different circuit structure matches the Nyquist plot. This already
+%raises the question of identifiability.
+%
+%
+%\[
+%\textnormal{Selected SOFC circuit}
+%    = R_s
+%    \seriesconn
+%    \left[
+%    \CPEel{Q_1}{\alpha_1}
+%    \parallel
+%    \left(
+%        R_2
+%        \seriesconn
+%        \left(
+%            R_3
+%            \parallel
+%            \CPEel{Q_4}{\alpha_4}
+%        \right)
+%    \right)
+%    \right]
+%\]
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{True and selected parameters for simulated battery spectrum}
+%\label{tab:sim006-parameters}
+%\begin{tabular}{@{}lrlr@{}}
+%\toprule
+%\textbf{True parameter} & \textbf{Value}
+%& \textbf{Selected parameter} & \textbf{Estimate} \\
+%\midrule
+%$R_s$       & 0.100000 & $R_s$         & 0.098178 \\
+%$R_1$       & 0.400000 & $R_1$         & 0.400238 \\
+%$Q_2$       & 0.020000 & $Q_2$         & 0.020729 \\
+%$\alpha_2$  & 0.850000 & $\alpha_2$    & 0.852767 \\
+%$\sigma_3$    & 0.500000 & $\sigma_3$    & 0.497347 \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%In Table \ref{tab:sim006-parameters} we see that our method successfully found the correct model with parameter estimation that very closely
+%matches the simulator values.
+%
 %\begin{table}[htbp]
 %\centering
 %\caption{True and selected parameters for simulated SOFC spectrum 007.
@@ -896,290 +1220,302 @@ matches the simulator values.
 %\end{tabular}
 %\end{table}
 
-\subsection{SOFC data}
-We continue testing our algorithm on real world data, first from a solid oxide fuel cell and in the following Section \ref{battery} we present results from battery data.
-For SOFC we chose \texttt{eis\_20200226\_230006.npz} dataset from repository \\\href{https://portal.ijs.si/nextcloud/s/xTa2cmtfxXn2jSz}{https://portal.ijs.si/nextcloud/s/xTa2cmtfxXn2jSz}.
-In this dataset, 233 measurements are repeated several times at each frequency and we calculate their median to obtain one impedance value per frequency.
+\subsection{Real data analysis}
 
-In Figure \ref{sofc4el} we see results of fitting circuits with up to 4 elements on the SOFC dataset, which delivers poor results as the details of the data are not 
-captured in the fit.
+\subsubsection{Selected circuits and fit quality}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{../../Results/campaigns/unified_no_G_relaxed_4_elements/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_4_best_5_refined.png}
-\caption{Nyquist graphs of 5 best fitting circuits on SOFC dataset with up to 4 elements after MSE margin reoptimization}
-\label{sofc4el}
-\end{figure}
+\subsubsection{Effect of circuit complexity}
 
-Including more elements in the search by itself does not improve the result visually as reported in Figure
-\ref{sofc5el_nonorm}. The fit is closer to the data especially in higher frequency range on the left hand side,
-but still fails to capture the general shape of data.
+\subsubsection{Consistency across spectra}
 
-Including relative normalisation brings improvement to the fit, which
-we present in Figure \ref{sofc5el_relScale}. We now have a clear dip around 0.057 on the
-real axis, and low frequency shape on the right of the spectrum is captured closely. 
+\subsubsection{Limits of our procedure}
 
-We can further improve the fit by leveraging data abundance in this case, where measurements of each 
-fuel cell were repeated across frequencies. We present these results in Figure \ref{sofc5el_scatScale},
-where we further improve the high frequency fit. It has to be noted, that even though the circuit appears
-to be fitting closer to the data, the same structure is selected in both relative scaling case and
-scatter scaling case. 
+\section{Conclusions}
 
-Parameter values for both fits are presented in Table \ref{tab:sofc_relative_scatter_parameters}. 
-First three listed parameters are nearly identical, and in both circuits $\alpha_2$ falls on the upper 
-boundary of the feasible interval, making the CPE in this case behave nearly like a perfect capacitor. 
-There are larger differences in parameter values for the final resistor and CPE. 
-
-Looking at the 
-residual plot (INSERT RESIDUAL PLOTS) we can see the largest variation of estimation quality at the both ends of the
-observed spectrum. Scatter scaling uses information from repeated measurements, therefore the scales obtained from
-more datasources can help reduce the influences of high measurement variability.
-
-For \texttt{f\_scale} parameter $0.001$, almost all residuals fall beneath that mark. This makes the loss function behave effectively like
-an L1 loss function, but we choose to keep the \texttt{soft\_l1} formulation to preserve the differentiability and numerical stability provided
-by the SciPy implementation.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{../../Results/campaigns/unified_no_G_relaxed_5_elements_unscaled/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/refined_scaled_lp_bic.png}
-\caption{Nyquist graphs of 5 best fitting circuits on SOFC dataset with up to 4 elements after MSE margin reoptimization}
-\label{sofc5el_nonorm}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{../../Results/campaigns/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
-\caption{SOFC 5 el rel scale}
-\label{sofc5el_relScale}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{../../Results/campaigns/real_pcl_sofc_no_G_relaxed_5_soft_l1_scatter_fscale_0p001_optimizer_value_lp_bic_6starts_20261113/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
-\caption{SOFC 5 el scat scale}
-\label{sofc5el_scatScale}
-\end{figure}
-
-
-
-\begin{table}[htbp]
-\centering
-\caption{Comparison of the fitted SOFC circuit parameters obtained with
-relative and scatter residual scaling.}
-\label{tab:sofc_relative_scatter_parameters}
-\begin{tabular}{lrr}
-\toprule
-Parameter & Relative scaling & Scatter scaling \\
-\midrule
-\(R_s\) (\si{\ohm})
-    & 0.0474021 & 0.0463463 \\
-
-\(R_1\) (\si{\ohm})
-    & 0.0241604 & 0.0255941 \\
-
-\(Q_2\) (\si{\siemens\second\tothe{\alpha_2}})
-    & 1.15428 & 1.09144 \\
-
-\(\alpha_2\)
-    & 0.990000 & 0.990000 \\
-
-\(R_3\) (\si{\ohm})
-    & 0.0127951 & 0.0176448 \\
-
-\(Q_4\) (\si{\siemens\second\tothe{\alpha_4}})
-    & 0.308221 & 0.682791 \\
-
-\(\alpha_4\)
-    & 0.958089 & 0.778419 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{SOFC fit comparison for different residual scaling methods.}
-\label{tab:sofc_scaling_comparison}
-\begin{tabular}{lrrr}
-\toprule
-Metric & No normalisation & Relative scaling & Scatter scaling \\
-\midrule
-MSE ($\Omega^2$)       & $2.6974\times10^{-6}$ & $3.2739\times10^{-6}$ & $3.1278\times10^{-6}$ \\
-BIC                    & $-5932.61$ & $-5842.35$ & $-5863.62$ \\
-$\mathrm{lp\_BIC}$     & $-1402.54$ & $-1374.24$ & $-1453.17$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-
-%\begin{figure}[h!]
+%\subsection{SOFC data}
+%We continue testing our algorithm on real world data, first from a solid oxide fuel cell and in the following Section \ref{battery} we present results from battery data.
+%For SOFC we chose \texttt{eis\_20200226\_230006.npz} dataset from repository \\\href{https://portal.ijs.si/nextcloud/s/xTa2cmtfxXn2jSz}{https://portal.ijs.si/nextcloud/s/xTa2cmtfxXn2jSz}.
+%In this dataset, 233 measurements are repeated several times at each frequency and we calculate their median to obtain one impedance value per frequency.
+%
+%In Figure \ref{sofc4el} we see results of fitting circuits with up to 4 elements on the SOFC dataset, which delivers poor results as the details of the data are not 
+%captured in the fit.
+%
+%\begin{figure}[h]
 %\centering
-%\includegraphics[width=\textwidth]{../../Results/Plots/Nyquists/bulk/eis_20200227_070006_no_G_relaxed_5_best_5_fixed_starting_values_no_normalization.png}
-%\caption{Nyquist graphs of 5 best fitting circuits according to our algorithm with up to 5 elements}
+%\includegraphics[width=\textwidth]{../../Results/campaigns/beta_not_10/unified_no_G_relaxed_4_elements/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_4_best_5_refined.png}
+%\caption{Nyquist graphs of 5 best fitting circuits on SOFC dataset with up to 4 elements after MSE margin reoptimization}
+%\label{sofc4el}
+%\end{figure}
+%
+%Including more elements in the search by itself does not improve the result visually as reported in Figure
+%\ref{sofc5el_nonorm}. The fit is closer to the data especially in higher frequency range on the left hand side,
+%but still fails to capture the general shape of data.
+%
+%Including relative normalisation brings improvement to the fit, which
+%we present in Figure \ref{sofc5el_relScale}. We now have a clear dip around 0.057 on the
+%real axis, and low frequency shape on the right of the spectrum is captured closely. 
+%
+%We can further improve the fit by leveraging data abundance in this case, where measurements of each 
+%fuel cell were repeated across frequencies. We present these results in Figure \ref{sofc5el_scatScale},
+%where we further improve the high frequency fit. It has to be noted, that even though the circuit appears
+%to be fitting closer to the data, the same structure is selected in both relative scaling case and
+%scatter scaling case. 
+%
+%Parameter values for both fits are presented in Table \ref{tab:sofc_relative_scatter_parameters}. 
+%First three listed parameters are nearly identical, and in both circuits $\alpha_2$ falls on the upper 
+%boundary of the feasible interval, making the CPE in this case behave nearly like a perfect capacitor. 
+%There are larger differences in parameter values for the final resistor and CPE. 
+%
+%Looking at the 
+%residual plot (INSERT RESIDUAL PLOTS) we can see the largest variation of estimation quality at the both ends of the
+%observed spectrum. Scatter scaling uses information from repeated measurements, therefore the scales obtained from
+%more datasources can help reduce the influences of high measurement variability.
+%
+%For \texttt{f\_scale} parameter $0.001$, almost all residuals fall beneath that mark. This makes the loss function behave effectively like
+%an L1 loss function, but we choose to keep the \texttt{soft\_l1} formulation to preserve the differentiability and numerical stability provided
+%by the SciPy implementation.
+%
+%\begin{figure}[h]
+%\centering
+%\includegraphics[width=\textwidth]{../../Results/campaigns/beta_not_10/unified_no_G_relaxed_5_elements_unscaled/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/refined_scaled_lp_bic.png}
+%\caption{Nyquist graphs of 5 best fitting circuits on SOFC dataset with up to 4 elements after MSE margin reoptimization}
 %\label{sofc5el_nonorm}
 %\end{figure}
 %
-%Before expanding the search space with even more circuits, we decided to try to make the algorithm more robust.
-%We first implemented normalising residuals at each step of the algorithm and present results in Figure \ref{sofc5el}. There is noticable
-%improvement in how closely the graphs fit the data. When inspecting the results in Table \ref{fig:first-table-circuits} more closely, we see that
-%several parameters are close to their limits (especially $\alpha$). 
-%
-%\begin{figure}[h!]
+%\begin{figure}[h]
 %\centering
-%\includegraphics[width=\textwidth]{../../Results/Plots/Nyquists/bulk/eis_20200227_070006_no_G_relaxed_5_best_5.png}
-%\caption{Nyquist graphs of 5 best fitting circuits according to our algorithm with up to 5 elements and normalised residuals.}
-%\label{sofc5el}
+%\includegraphics[width=\textwidth]{../../Results/campaigns/beta_not_10/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
+%\caption{SOFC 5 el rel scale}
+%\label{sofc5el_relScale}
 %\end{figure}
 %
-%To improve on unstable solutions we robustify the algorithm with adaptations described in Section \ref{numalg}. This way we get some more diversity
-%in results in Graph \ref{sofc5elnum}.
-
-
-\begin{table}[htbp]
-\centering
-\caption{SOFC fit comparison for different values of \(f_{\mathrm{scale}}\).}
-\label{tab:sofc_fscale_comparison}
-\begin{tabular}{lrrr}
-\toprule
-Metric
-& \(f_{\mathrm{scale}}=0.001\)
-& \(f_{\mathrm{scale}}=0.01\)
-& \(f_{\mathrm{scale}}=0.1\) \\
-\midrule
-MSE (\(\Omega^2\))
-& \(3.2739\times10^{-6}\)
-& \(2.5932\times10^{-6}\)
-& \(2.6254\times10^{-6}\) \\
-
-BIC
-& \(-5842.35\)
-& \(-5950.97\)
-& \(-5945.22\) \\
-
-\(\mathrm{lp\_BIC}\)
-& \(-1374.24\)
-& \(-1339.74\)
-& \(-1319.68\) \\
-
-\(\mathrm{scaled\_lp\_BIC}\)
-& \(-180.57\)
-& \(-188.34\)
-& \(-174.30\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{../../Results/campaigns/unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p01/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
-        \caption{Results with f-scale set to 0.01}
-        \label{fscale_0.01comp}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{../../Results/campaigns/unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p001/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
-        \caption{Results with f-scale set to 0.001}
-        \label{fscale_0.001comp}
-    \end{subfigure}
-    \caption{Comparison between different f-scale values for the optimizer}
-    \label{fscalecomp}
-\end{figure}
-
-
-\clearpage
-
-\subsection{Battery data}\label{battery}
-
-The \texttt{eis\_bank1\_20251016-084621.pcl} battery spectrum contains 128 complex impedance values for channel \texttt{batt\_1}, spanning 0.00141 to 1000 Hz.
-The real part ranges from 0.0165 to 0.0392 $\Omega$. The imaginary part remains negative across the entire spectrum, reaching -0.0295 $\Omega$ at the lowest frequency. 
-Both components increase in magnitude toward low frequencies, producing a pronounced low-frequency tail that is normal in batteries and implies low frequency
-diffusion. In this case measurements are not repeated (different channels mean different physical battery packs) and we therefore do not take the
-scatter scaling into account as we did for SOFC data.
-
-In Figure \ref{batt_relScale} the 5 element fit is presented. After the first round, only one circuit was in the 20\% reoptimization range. In this case it is
-more difficult to inspect the fit quality visually, as the measurements are more spread out on the imaginary axis. The prominent tail low frequency tail on the
-right side corresponds to the slower ion diffusion taking place. 
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{../../Results/campaigns/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/pcl_eis_bank1_20251016-084621_batt_1/Results/Plots/Nyquists/eis_bank1_20251016-084621_batt_1_no_G_relaxed_5_best_5_refined.png}
-\caption{Battery 5 el rel scale}
-\label{batt_relScale}
-\end{figure}
-
-
-\begin{table}[htbp]
-\centering
-\begin{tabular}{ll}
-\textbf{Metric} & \textbf{Value} \\ \hline
-Element count & 5 \\
-Parameter count & 7 \\
-MSE & $1.49010\times10^{-7}$ \\
-BIC & $-3985.31221$ \\ \hline
-\textbf{Circuit parameter} \\\hline
-$R_s$ (\si{\ohm}) & 0.0155126 \\
-$R_3$ (\si{\ohm}) & 0.00593952 \\
-$L_4$ (\si{\henry}) & 0.734682 \\
-$Q_1$ (\si{\siemens\second\tothe{\alpha_1}}) & 2.91787 \\
-$\alpha_1$ & 0.673854 \\
-$Q_2$ (\si{\siemens\second\tothe{\alpha_2}}) & 433.414 \\
-$\alpha_2$ & 0.602733
-\end{tabular}
-\caption{Fitted parameters of the best-performing circuit.}
-\label{tab:best_circuit_sofc}
-\end{table}
-
-
-
-\begin{table}[htbp]
-\centering
-\caption{Battery fit comparison for different values of
-\(f_{\mathrm{scale}}\).}
-\label{tab:battery_fscale_comparison}
-\begin{tabular}{lrrr}
-\toprule
-Metric
-& \(f_{\mathrm{scale}}=0.001\)
-& \(f_{\mathrm{scale}}=0.01\)
-& \(f_{\mathrm{scale}}=0.1\) \\
-\midrule
-MSE (\(\Omega^2\))
-& \(2.7692\times10^{-7}\)
-& \(2.6202\times10^{-7}\)
-& \(2.5071\times10^{-7}\) \\
-
-BIC
-& \(-3826.67\)
-& \(-3840.83\)
-& \(-3852.12\) \\
-
-\(\mathrm{lp\_BIC}\)
-& \(-966.10\)
-& \(-953.29\)
-& \(-940.70\) \\
-
-\(\mathrm{scaled\_lp\_BIC}\)
-& \(\mathbf{-300.82}\)
-& \(-293.54\)
-& \(-284.62\) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-
-
-
-\clearpage
-\nocite{*} 
-\printbibliography
-%\bibliographystyle{plainnat}
-
-%\bibliography{references} 
-
-% TODO: Document the fitting, refinement, and ranking settings used for each
-% reported run; distinguish the final method from exploratory combinations.
-
+%\begin{figure}[h]
+%\centering
+%\includegraphics[width=\textwidth]{../../Results/campaigns/beta_not_10/real_pcl_sofc_no_G_relaxed_5_soft_l1_scatter_fscale_0p001_optimizer_value_lp_bic_6starts_20261113/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
+%\caption{SOFC 5 el scat scale}
+%\label{sofc5el_scatScale}
+%\end{figure}
+%
+%
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{Comparison of the fitted SOFC circuit parameters obtained with
+%relative and scatter residual scaling.}
+%\label{tab:sofc_relative_scatter_parameters}
+%\begin{tabular}{lrr}
+%\toprule
+%Parameter & Relative scaling & Scatter scaling \\
+%\midrule
+%\(R_s\) (\si{\ohm})
+%    & 0.0474021 & 0.0463463 \\
+%
+%\(R_1\) (\si{\ohm})
+%    & 0.0241604 & 0.0255941 \\
+%
+%\(Q_2\) (\si{\siemens\second\tothe{\alpha_2}})
+%    & 1.15428 & 1.09144 \\
+%
+%\(\alpha_2\)
+%    & 0.990000 & 0.990000 \\
+%
+%\(R_3\) (\si{\ohm})
+%    & 0.0127951 & 0.0176448 \\
+%
+%\(Q_4\) (\si{\siemens\second\tothe{\alpha_4}})
+%    & 0.308221 & 0.682791 \\
+%
+%\(\alpha_4\)
+%    & 0.958089 & 0.778419 \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{SOFC fit comparison for different residual scaling methods.}
+%\label{tab:sofc_scaling_comparison}
+%\begin{tabular}{lrrr}
+%\toprule
+%Metric & No normalisation & Relative scaling & Scatter scaling \\
+%\midrule
+%MSE ($\Omega^2$)       & $2.6974\times10^{-6}$ & $3.2739\times10^{-6}$ & $3.1278\times10^{-6}$ \\
+%BIC                    & $-5932.61$ & $-5842.35$ & $-5863.62$ \\
+%$\mathrm{lp\_BIC}$     & $-1402.54$ & $-1374.24$ & $-1453.17$ \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%
+%
+%%\begin{figure}[h!]
+%%\centering
+%%\includegraphics[width=\textwidth]{../../Results/Plots/Nyquists/bulk/eis_20200227_070006_no_G_relaxed_5_best_5_fixed_starting_values_no_normalization.png}
+%%\caption{Nyquist graphs of 5 best fitting circuits according to our algorithm with up to 5 elements}
+%%\label{sofc5el_nonorm}
+%%\end{figure}
+%%
+%%Before expanding the search space with even more circuits, we decided to try to make the algorithm more robust.
+%%We first implemented normalising residuals at each step of the algorithm and present results in Figure \ref{sofc5el}. There is noticable
+%%improvement in how closely the graphs fit the data. When inspecting the results in Table \ref{fig:first-table-circuits} more closely, we see that
+%%several parameters are close to their limits (especially $\alpha$). 
+%%
+%%\begin{figure}[h!]
+%%\centering
+%%\includegraphics[width=\textwidth]{../../Results/Plots/Nyquists/bulk/eis_20200227_070006_no_G_relaxed_5_best_5.png}
+%%\caption{Nyquist graphs of 5 best fitting circuits according to our algorithm with up to 5 elements and normalised residuals.}
+%%\label{sofc5el}
+%%\end{figure}
+%%
+%%To improve on unstable solutions we robustify the algorithm with adaptations described in Section \ref{numalg}. This way we get some more diversity
+%%in results in Graph \ref{sofc5elnum}.
+%
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{SOFC fit comparison for different values of \(f_{\mathrm{scale}}\).}
+%\label{tab:sofc_fscale_comparison}
+%\begin{tabular}{lrrr}
+%\toprule
+%Metric
+%& \(f_{\mathrm{scale}}=0.001\)
+%& \(f_{\mathrm{scale}}=0.01\)
+%& \(f_{\mathrm{scale}}=0.1\) \\
+%\midrule
+%MSE (\(\Omega^2\))
+%& \(3.2739\times10^{-6}\)
+%& \(2.5932\times10^{-6}\)
+%& \(2.6254\times10^{-6}\) \\
+%
+%BIC
+%& \(-5842.35\)
+%& \(-5950.97\)
+%& \(-5945.22\) \\
+%
+%\(\mathrm{lp\_BIC}\)
+%& \(-1374.24\)
+%& \(-1339.74\)
+%& \(-1319.68\) \\
+%
+%\(\mathrm{scaled\_lp\_BIC}\)
+%& \(-180.57\)
+%& \(-188.34\)
+%& \(-174.30\) \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%\begin{figure}[htbp]
+%    \begin{subfigure}[t]{0.48\textwidth}
+%        \centering
+%        \includegraphics[width=\linewidth]{../../Results/campaigns/beta_not_10/unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p01/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
+%        \caption{Results with f-scale set to 0.01}
+%        \label{fscale_0.01comp}
+%    \end{subfigure}
+%    \hfill
+%    \begin{subfigure}[t]{0.48\textwidth}
+%        \centering
+%        \includegraphics[width=\linewidth]{../../Results/campaigns/beta_not_10/unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p001/runs/spectrum_eis_20200226_230006/Results/Plots/Nyquists/eis_20200226_230006_no_G_relaxed_5_best_5_refined.png}
+%        \caption{Results with f-scale set to 0.001}
+%        \label{fscale_0.001comp}
+%    \end{subfigure}
+%    \caption{Comparison between different f-scale values for the optimizer}
+%    \label{fscalecomp}
+%\end{figure}
+%
+%
+%\clearpage
+%
+%\subsection{Battery data}\label{battery}
+%
+%The \texttt{eis\_bank1\_20251016-084621.pcl} battery spectrum contains 128 complex impedance values for channel \texttt{batt\_1}, spanning 0.00141 to 1000 Hz.
+%The real part ranges from 0.0165 to 0.0392 $\Omega$. The imaginary part remains negative across the entire spectrum, reaching -0.0295 $\Omega$ at the lowest frequency. 
+%Both components increase in magnitude toward low frequencies, producing a pronounced low-frequency tail that is normal in batteries and implies low frequency
+%diffusion. In this case measurements are not repeated (different channels mean different physical battery packs) and we therefore do not take the
+%scatter scaling into account as we did for SOFC data.
+%
+%In Figure \ref{batt_relScale} the 5 element fit is presented. After the first round, only one circuit was in the 20\% reoptimization range. In this case it is
+%more difficult to inspect the fit quality visually, as the measurements are more spread out on the imaginary axis. The prominent tail low frequency tail on the
+%right side corresponds to the slower ion diffusion taking place. 
+%
+%\begin{figure}[h]
+%\centering
+%\includegraphics[width=\textwidth]{../../Results/campaigns/beta_not_10/real_pcl_spectrum_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_6starts_20261112/runs/pcl_eis_bank1_20251016-084621_batt_1/Results/Plots/Nyquists/eis_bank1_20251016-084621_batt_1_no_G_relaxed_5_best_5_refined.png}
+%\caption{Battery 5 el rel scale}
+%\label{batt_relScale}
+%\end{figure}
+%
+%
+%\begin{table}[htbp]
+%\centering
+%\begin{tabular}{ll}
+%\textbf{Metric} & \textbf{Value} \\ \hline
+%Element count & 5 \\
+%Parameter count & 7 \\
+%MSE & $1.49010\times10^{-7}$ \\
+%BIC & $-3985.31221$ \\ \hline
+%\textbf{Circuit parameter} \\\hline
+%$R_s$ (\si{\ohm}) & 0.0155126 \\
+%$R_3$ (\si{\ohm}) & 0.00593952 \\
+%$L_4$ (\si{\henry}) & 0.734682 \\
+%$Q_1$ (\si{\siemens\second\tothe{\alpha_1}}) & 2.91787 \\
+%$\alpha_1$ & 0.673854 \\
+%$Q_2$ (\si{\siemens\second\tothe{\alpha_2}}) & 433.414 \\
+%$\alpha_2$ & 0.602733
+%\end{tabular}
+%\caption{Fitted parameters of the best-performing circuit.}
+%\label{tab:best_circuit_sofc}
+%\end{table}
+%
+%
+%
+%\begin{table}[htbp]
+%\centering
+%\caption{Battery fit comparison for different values of
+%\(f_{\mathrm{scale}}\).}
+%\label{tab:battery_fscale_comparison}
+%\begin{tabular}{lrrr}
+%\toprule
+%Metric
+%& \(f_{\mathrm{scale}}=0.001\)
+%& \(f_{\mathrm{scale}}=0.01\)
+%& \(f_{\mathrm{scale}}=0.1\) \\
+%\midrule
+%MSE (\(\Omega^2\))
+%& \(2.7692\times10^{-7}\)
+%& \(2.6202\times10^{-7}\)
+%& \(2.5071\times10^{-7}\) \\
+%
+%BIC
+%& \(-3826.67\)
+%& \(-3840.83\)
+%& \(-3852.12\) \\
+%
+%\(\mathrm{lp\_BIC}\)
+%& \(-966.10\)
+%& \(-953.29\)
+%& \(-940.70\) \\
+%
+%\(\mathrm{scaled\_lp\_BIC}\)
+%& \(\mathbf{-300.82}\)
+%& \(-293.54\)
+%& \(-284.62\) \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+%
+%
+%
+%
+%
+%\clearpage
+%\nocite{*} 
+%\printbibliography
+%%\bibliographystyle{plainnat}
+%
+%%\bibliography{references} 
+%
+%% TODO: Document the fitting, refinement, and ranking settings used for each
+%% reported run; distinguish the final method from exploratory combinations.
+%
 \end{document}

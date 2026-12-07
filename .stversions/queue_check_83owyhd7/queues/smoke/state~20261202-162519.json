@@ -1,0 +1,193 @@
+{
+  "queue_name": "smoke",
+  "created_at_utc": "2026-12-02T15:23:52.574594+00:00",
+  "jobs": {
+    "smoke_0": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_0",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_0/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_0/settings.json"
+      ],
+      "pid": 18,
+      "started_at_utc": "2026-12-02T15:23:52.590054+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:23:57.591029+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_0.log",
+      "datasets": [
+        "simulated_spectrum_008_relnoise_0p00",
+        "simulated_spectrum_008_relnoise_0p05"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_relaxed_5_lp_bic_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:02.315268+00:00"
+    },
+    "smoke_1": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_1",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_1/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_1/settings.json"
+      ],
+      "pid": 69,
+      "started_at_utc": "2026-12-02T15:24:02.315807+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:07.350821+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_1.log",
+      "datasets": [
+        "simulated_spectrum_008_relnoise_0p10",
+        "simulated_spectrum_009_relnoise_0p00"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_relaxed_5_combinatorial_score_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:11.874687+00:00"
+    },
+    "smoke_2": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_2",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_2/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_2/settings.json"
+      ],
+      "pid": 120,
+      "started_at_utc": "2026-12-02T15:24:11.875261+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:16.876160+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_2.log",
+      "datasets": [
+        "simulated_spectrum_009_relnoise_0p05",
+        "simulated_spectrum_009_relnoise_0p10"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_no_W_relaxed_5_lp_bic_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:21.449259+00:00"
+    },
+    "smoke_3": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_3",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_3/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_3/settings.json"
+      ],
+      "pid": 171,
+      "started_at_utc": "2026-12-02T15:24:21.449968+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:26.451005+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_3.log",
+      "datasets": [
+        "simulated_spectrum_012_relnoise_0p00",
+        "simulated_spectrum_012_relnoise_0p05"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_no_W_relaxed_5_combinatorial_score_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:31.324931+00:00"
+    },
+    "smoke_4": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_4",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_4/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_4/settings.json"
+      ],
+      "pid": 222,
+      "started_at_utc": "2026-12-02T15:24:31.325526+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:36.326527+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_4.log",
+      "datasets": [
+        "simulated_spectrum_012_relnoise_0p10",
+        "simulated_spectrum_013_relnoise_0p00"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_relaxed_6_lp_bic_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:41.000588+00:00"
+    },
+    "smoke_5": {
+      "status": "completed",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_5",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_5/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_5/settings.json"
+      ],
+      "pid": 273,
+      "started_at_utc": "2026-12-02T15:24:41.001211+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:46.002268+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_5.log",
+      "datasets": [
+        "simulated_spectrum_013_relnoise_0p05",
+        "simulated_spectrum_013_relnoise_0p10"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_relaxed_6_combinatorial_score_full_refit_20261202",
+      "elapsed_seconds": 5.0,
+      "return_code": 0,
+      "finished_at_utc": "2026-12-02T15:24:50.728044+00:00"
+    },
+    "smoke_6": {
+      "status": "running",
+      "command": [
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/.venv/bin/python",
+        "-u",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/campaign_driver.py",
+        "run",
+        "smoke_6",
+        "--plan",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_6/plan.csv",
+        "--settings",
+        "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/inputs/smoke_6/settings.json"
+      ],
+      "pid": 324,
+      "started_at_utc": "2026-12-02T15:24:50.728834+00:00",
+      "heartbeat_at_utc": "2026-12-02T15:24:50.728834+00:00",
+      "log_path": "/home/mitja-mandic/Work/Equation-Discovery-for-FODE/queue_check_83owyhd7/queues/smoke/logs/smoke_6.log",
+      "datasets": [
+        "simulated_spectrum_008_relnoise_0p00",
+        "simulated_spectrum_008_relnoise_0p05"
+      ],
+      "timeout_hours": 0.05,
+      "notes": "simulated_noise_sweep_no_G_no_W_relaxed_6_lp_bic_full_refit_20261202"
+    }
+  },
+  "updated_at_utc": "2026-12-02T15:24:50.729486+00:00"
+}

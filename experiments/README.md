@@ -43,17 +43,23 @@ both ranking metrics. The optional `combinatorial_element_weight` and
 saved in every result summary; older settings files use the current code defaults.
 Set the optional `refine_all` field to `true` to refine every circuit regardless
 of the margin; omitted or `false` retains the usual first-round filter.
-Each new summary also includes LP-BIC, element-weight-9, and element-weight-18
-top-ten rankings computed from the same fitted circuits.
+Each new summary records raw and scaled LP-BIC scores for every fitted
+candidate and exports raw LP-BIC, element-weight-9, and element-weight-18
+top-ten rankings computed from those candidates.
+For a new LP-BIC comparison using the same scaled residual fit term as the
+combinatorial score, set `sort_second_round` to `scaled_lp_bic`. Historical
+campaigns with `sort_second_round: lp_bic` selected using raw residuals;
+their saved `scaled_lp_bic` values can be used to rerank fully refitted
+candidates without fitting parameters again.
 `spectrum_column_index` is optional: `null` uses the
 middle column of each block in `spectrum_direct` mode; a nonnegative integer
 chooses that column in every block. To use direct data, change a spectrum row's
 `format` to `spectrum_direct` in the plan. Saved summaries record the selected
 columns. All enabled rows receive the applicable CLI options. Use a new campaign ID
 when any of these choices changes. The current settings select the
-`no_G_relaxed` five-element circuit collection with relative residual scaling
-and soft-L1 loss; each campaign saves its own settings snapshot for comparison
-with earlier runs.
+`no_G_relaxed` six-element circuit collection with magnitude residual scaling,
+soft-L1 loss, six starts, and combinatorial final ranking; each campaign saves
+its own settings snapshot for comparison with earlier runs.
 
 The completed five-element soft-L1 sweep uses the same enabled PCL and spectrum
 datasets in three campaigns:
@@ -66,21 +72,27 @@ datasets in three campaigns:
 
 The deterministic one-start control for both datasets is saved under
 `unified_no_G_relaxed_5_elements_relative_soft_l1_fscale_0p001_deterministic_1start`.
-The working `settings.json` currently selects `f_scale = 0.001` and one start;
+The working `settings.json` currently selects `f_scale = 0.001` and six starts;
 each campaign contains the settings used for its own fits.
 
 The same four soft-L1 configurations were rerun with `lp_error` ranking in the
 first round and `lp_bic` ranking in the second round. Their campaign folder
 names are the corresponding names above (including the one-start control) with
-`_lp_error_lp_bic` appended. The working `settings.json` now selects
-`optimizer_value` in the first round and `lp_bic` for final circuit ranking.
-Each future summary exports `optimizer_value` for every circuit.
+`_lp_error_lp_bic` appended. Those historical settings used `lp_bic` for
+final circuit ranking. The current working settings select `optimizer_value`
+in the first round and `combinatorial_score` in the second.
+Each new summary exports `optimizer_value` for every circuit.
 
 Simulated spectra `simulated_spectrum_006.npz` and
 `simulated_spectrum_007.npz` were fitted together in
-`Results/campaigns/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start`.
-This campaign uses the working settings above and saves its two-row plan,
+`Results/campaigns/beta_not_10/simulated_006_007_no_G_relaxed_5_relative_soft_l1_fscale_0p001_optimizer_value_lp_bic_1start`.
+This historical campaign used its own saved settings and saves its two-row plan,
 settings snapshot, logs, summaries, and plots in that folder.
+
+Completed campaigns whose first-round evaluation budget was not
+`10 × number of fitted parameters` per start are archived under
+`Results/campaigns/beta_not_10/`. The folder's `manifest.csv` records the
+original campaign names, budgets, and completed dataset-run counts.
 
 ## Run and compare
 

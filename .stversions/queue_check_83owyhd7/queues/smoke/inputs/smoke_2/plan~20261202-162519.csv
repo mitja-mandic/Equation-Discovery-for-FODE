@@ -1,0 +1,3 @@
+dataset_id,format,path,channel,enabled,notes
+simulated_spectrum_009_relnoise_0p05,simulated,data/simulation/generated/noise_sweep_20261202/simulated_spectrum_009_relnoise_0p05.npz,,1,009 5 percent relative noise
+simulated_spectrum_009_relnoise_0p10,simulated,data/simulation/generated/noise_sweep_20261202/simulated_spectrum_009_relnoise_0p10.npz,,1,009 10 percent relative noise

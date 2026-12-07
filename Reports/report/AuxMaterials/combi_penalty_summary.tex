@@ -1,0 +1,54 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{cc cc cc}
+\toprule
+& & \multicolumn{2}{c}{Correct winner}
+& \multicolumn{2}{c}{True circuit in top 5} \\
+$\lambda_E$ & $\lambda_A$ & 5 elements & 6 elements
+& 5 elements & 6 elements \\
+\midrule
+\multicolumn{6}{l}{5\% relative noise (4 circuits)} \\
+0   & 0   & 0/4 & 0/4 & 1/4 & 0/4 \\
+2   & 0.5 & 0/4 & 0/4 & 3/4 & 1/4 \\
+3   & 0.5 & 0/4 & 0/4 & 4/4 & 2/4 \\
+4.5 & 0.5 & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0   & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0.5 & \textbf{1/4} & \textbf{1/4} & \textbf{4/4} & \textbf{4/4} \\
+9   & 10  & 1/4 & 1/4 & 3/4 & 3/4 \\
+\midrule
+\multicolumn{6}{l}{10\% relative noise (4 circuits)} \\
+0   & 0   & 0/4 & 0/4 & 1/4 & 0/4 \\
+2   & 0.5 & 0/4 & 0/4 & 3/4 & 1/4 \\
+3   & 0.5 & 0/4 & 0/4 & 4/4 & 2/4 \\
+4.5 & 0.5 & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0   & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0.5 & \textbf{1/4} & \textbf{1/4} & \textbf{4/4} & \textbf{4/4} \\
+9   & 10  & 1/4 & 1/4 & 3/4 & 3/4 \\
+\midrule
+\multicolumn{6}{l}{15\% relative noise (4 circuits)} \\
+0   & 0   & 0/4 & 0/4 & 1/4 & 0/4 \\
+2   & 0.5 & 0/4 & 0/4 & 3/4 & 1/4 \\
+3   & 0.5 & 1/4 & 1/4 & 4/4 & 2/4 \\
+4.5 & 0.5 & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0   & 1/4 & 1/4 & 4/4 & 4/4 \\
+9   & 0.5 & \textbf{1/4} & \textbf{1/4} & \textbf{4/4} & \textbf{4/4} \\
+9   & 10  & 1/4 & 1/4 & 2/4 & 2/4 \\
+\bottomrule
+\end{tabular}
+\caption{Combinatorial-penalty selection for representative weight pairs
+on the four simulated circuits, using grammars with W. Each entry counts
+exact generating topologies out of four. Bold marks the current weights
+$(\lambda_E,\lambda_A)=(9,0.5)$. All candidates were fully refitted, then
+rescored with the same scaled $p=0.5$ fit term. The complete weight grid
+and selected circuits are recorded in the accompanying analysis CSV.}
+\label{tab:combinatorial_penalty_tuning}
+\end{table}
+
+At the current weights, the generating topology is in the top five for
+all four circuits at every noise level, but wins for only one. The larger
+arrangement weight $\lambda_A=10$ reduces top-five recovery without
+improving first-place recovery. The result is insensitive to changing
+$\lambda_A$ from $0$ to $0.5$ at $\lambda_E=9$.
+Intermediate element weights show a gradual change in top-five recovery
+even though first-place recovery remains at zero or one circuit.

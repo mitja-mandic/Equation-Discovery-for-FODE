@@ -1,0 +1,29 @@
+{
+  "dataset_ids": [
+    "simple_alpha085_relnoise_0p00",
+    "simple_alpha085_relnoise_0p05",
+    "simple_alpha085_relnoise_0p10",
+    "simple_alpha085_relnoise_0p15"
+  ],
+  "complete_existing_campaigns": [
+    "simple_alpha085_no_G_relaxed_5_lp_bic_full_refit_20261204",
+    "simple_alpha085_no_G_relaxed_5_combinatorial_score_full_refit_20261204",
+    "simple_alpha085_no_G_no_W_relaxed_5_lp_bic_full_refit_20261204",
+    "simple_alpha085_no_G_no_W_relaxed_5_combinatorial_score_full_refit_20261204",
+    "simple_alpha085_no_G_relaxed_6_lp_bic_full_refit_20261204"
+  ],
+  "split_campaign": {
+    "original_campaign": "simple_alpha085_no_G_relaxed_6_combinatorial_score_full_refit_20261204",
+    "original_dataset_ids": [
+      "simple_alpha085_relnoise_0p00",
+      "simple_alpha085_relnoise_0p05",
+      "simple_alpha085_relnoise_0p10"
+    ],
+    "retry_campaign": "simple_alpha085_no_G_relaxed_6_combinatorial_score_15pct_retry_20261204",
+    "retry_dataset_ids": ["simple_alpha085_relnoise_0p15"]
+  },
+  "full_retry_campaigns": [
+    "simple_alpha085_no_G_no_W_relaxed_6_lp_bic_full_refit_retry_20261204",
+    "simple_alpha085_no_G_no_W_relaxed_6_combinatorial_score_full_refit_retry_20261204"
+  ]
+}

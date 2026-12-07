@@ -1,0 +1,54 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{c ccccc}
+\toprule
+& \multicolumn{5}{c}{Arrangement weight $\lambda_A$} \\
+Element weight $\lambda_E$ & 0 & 0.5 & 2 & 5 & 10 \\
+\midrule
+\multicolumn{6}{l}{Five-element grammar with W} \\
+0   & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 \\
+2   & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 \\
+3   & 0/0/1 & 0/0/1 & 0/0/1 & 0/0/1 & 0/0/1 \\
+4.5 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+9   & 1/1/1 & \textbf{1/1/1} & 1/1/1 & 1/1/1 & 1/1/1 \\
+18  & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+30  & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+\midrule
+\multicolumn{6}{l}{Six-element grammar with W} \\
+0   & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 \\
+2   & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 & 0/0/0 \\
+3   & 0/0/1 & 0/0/1 & 0/0/1 & 0/0/1 & 0/0/1 \\
+4.5 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+9   & 1/1/1 & \textbf{1/1/1} & 1/1/1 & 1/1/1 & 1/1/1 \\
+18  & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+30  & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 & 1/1/1 \\
+\bottomrule
+\end{tabular}
+\caption{Correct generating topologies selected by the combinatorial score.
+Each cell gives the counts out of four circuits at 5\%/10\%/15\% relative
+noise, in that order. The score uses the same scaled $p=0.5$ residual term
+for every weight pair; all saved candidates were fully refitted. Bold marks
+the current weights $(\lambda_E,\lambda_A)=(9,0.5)$. Equal recovery counts
+can conceal changes in the selected incorrect circuits.}
+\label{tab:combinatorial_penalty_grid}
+\end{table}
+
+At the current weights, the combinatorial score selects only one of four
+generating topologies at each noise level, compared with three of four for
+scaled LP-BIC at $p=0.5$ in Table~\ref{tab:lp_bic_p_sweep}. Changing
+$\lambda_A$ within this grid does not change the recovery counts, although
+some selected incorrect circuits change. The element penalty moves the count
+from zero to one correct circuit; increasing it further does not recover the
+other three generating topologies. The true circuit nevertheless remains
+within the top five in all twelve noisy cases at the current weights.
+
+The SOFC winner and generating circuit each have five elements, seven
+parameters, and one admissible arrangement. Neither penalty can separate
+them; the alternative has a slightly better scaled fit term. For Battery
+and Permutable, the selected circuits replace W with CPEs. These alternatives
+have the same element count as the truth, more fitted parameters, and no
+larger arrangement count. The current score does not penalise their extra
+parameters, while a positive arrangement weight can further favour them.
+This explains why varying $\lambda_E$ and $\lambda_A$ alone does not recover
+the other generating topologies in this grid.

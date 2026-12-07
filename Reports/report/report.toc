@@ -1,0 +1,29 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Solid Oxide Fuel Cells (SOFCs) and batteries}{1}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Solid Oxide Fuel Cells}{1}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Lithium Ion Batteries}{1}{subsubsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.2}Electrochemical impedance spectroscopy (EIS) and equivalent circuit modeling (ECM)}{1}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Methodology}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Selection of ECM elements}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Grammar based modeling}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Circuit generation}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Numerical algorithm}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Initial value selection}{5}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Residual normalisation}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Model selection}{7}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}BIC based approach}{7}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Combinatorial penalty}{8}{subsubsection.2.7.2}%
+\contentsline {section}{\numberline {3}Results}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Simulation study}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Hyperparameter tuning}{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Performance on clean data}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}LP-BIC exponent tuning}{11}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Combinatorial penalty parameter tuning}{12}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Recap of the simulation study}{14}{subsubsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.3}Real data analysis}{14}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Selected circuits and fit quality}{14}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Effect of circuit complexity}{14}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Consistency across spectra}{14}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Limits of our procedure}{14}{subsubsection.3.3.4}%
+\contentsline {section}{\numberline {4}Conclusions}{14}{section.4}%
